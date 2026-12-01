@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>그리는 AI 체험실</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="5장 그리는 AI · 그리는 AI 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
+<meta name="description" content="6장 그리는 AI · 그리는 AI 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -128,7 +128,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </svg>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">영화관으로 간 AI 리터러시 · 5장 그리는 AI · 체험실</p>
+  <p class="eyebrow">영화관으로 간 AI 리터러시 · 6장 그리는 AI · 체험실</p>
   <h1>잡음에서 그림을 꺼내 보세요</h1>
   <p class="lead">코드는 없습니다. 막대를 밀고 버튼을 눌러 보기만 하면 됩니다. 디퓨전 모델이 잡음에서 그림을 꺼내는 원리와, 위조범과 감정사가 겨루는 GAN을 직접 봅니다.</p>
   <div class="film">
@@ -141,7 +141,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
   <nav class="jump" aria-label="실험 바로 가기"><a href="#diffusion">실험 1 · 잡음에서 그림으로</a><a href="#gan">실험 2 · 위조범과 감정사의 대결</a></nav>
 </header>
 <section class="exp" id="diffusion">
-  <div class="exp-head"><span class="no">1</span><h2>잡음에서 그림으로<small>책 5장 3-4, 3-5절 · 디퓨전, 텍스트에서 이미지로</small></h2></div>
+  <div class="exp-head"><span class="no">1</span><h2>잡음에서 그림으로<small>책 6.3.4~6.3.5절 · 디퓨전, 텍스트에서 이미지로 (원판 5장 3-4, 3-5절)</small></h2></div>
   <p class="q">디퓨전 모델은 먼저 그림에 잡음을 조금씩 뿌려 망가뜨리는 과정을 수없이 봅니다. 그리고 그 반대, 잡음을 한 겹씩 걷어 내는 법을 배웁니다. 막대를 밀어 잡음을 뿌려 보고, 글(프롬프트)을 골라 잡음에서 그림을 꺼내 보십시오.</p>
   <div class="panel">
     <div class="two">
@@ -163,7 +163,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </section>
 
 <section class="exp" id="gan">
-  <div class="exp-head"><span class="no">2</span><h2>위조범과 감정사의 대결<small>책 5장 3-2절 · GAN(생성적 적대 신경망)</small></h2></div>
+  <div class="exp-head"><span class="no">2</span><h2>위조범과 감정사의 대결<small>책 6.3.2절 · GAN(생성적 적대 신경망) (원판 5장 3-2절)</small></h2></div>
   <p class="q">진짜 그림의 붓 터치 굵기는 대부분 6 근처입니다. 위조범(생성자)은 처음에 2쯤 되는 가는 붓으로 그립니다. 감정사(판별자)는 굵기를 보고 진짜와 가짜를 가립니다. 한 판 할 때마다 둘 다 실력이 늡니다. 감정사의 정확도가 어디까지 떨어지는지 보십시오.</p>
   <div class="panel">
     <div class="btnrow"><button type="button" class="btn" id="round1">한 판 겨루기</button><button type="button" class="btn primary" id="round10">열 판 겨루기</button><button type="button" class="btn" id="ganReset">처음으로</button></div>
