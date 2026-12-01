@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 칩 체험실</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="8장 AI의 두뇌와 심장 · AI 칩 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
+<meta name="description" content="12장 AI의 두뇌와 몸 · AI 칩 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -128,7 +128,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </svg>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">영화관으로 간 AI 리터러시 · 8장 AI의 두뇌와 심장 · 체험실</p>
+  <p class="eyebrow">영화관으로 간 AI 리터러시 · 12장 AI의 두뇌와 몸 · 체험실</p>
   <h1>AI는 왜 GPU를 쓸까요?</h1>
   <p class="lead">코드는 없습니다. 버튼을 누르고 막대를 밀어 보기만 하면 됩니다. CPU와 GPU의 경주, 계산보다 느린 메모리, 데이터센터가 먹는 전기를 직접 계산해 봅니다.</p>
   <div class="film">
@@ -141,7 +141,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
   <nav class="jump" aria-label="실험 바로 가기"><a href="#race">실험 1 · CPU와 GPU의 색칠 경주</a><a href="#memory">실험 2 · 계산보다 느린 배달</a><a href="#power">실험 3 · 데이터센터의 전기</a></nav>
 </header>
 <section class="exp" id="race">
-  <div class="exp-head"><span class="no">1</span><h2>CPU와 GPU의 색칠 경주<small>책 8장 3-1, 3-2절 · 곱하고 더하기, CPU와 GPU</small></h2></div>
+  <div class="exp-head"><span class="no">1</span><h2>CPU와 GPU의 색칠 경주<small>책 12.3.1~12.3.2절 · 곱하고 더하기, CPU와 GPU (원판 8장 3-1, 3-2절)</small></h2></div>
   <p class="q">CPU는 똑똑하고 빠른 일꾼 몇 명, GPU는 단순하고 느린 일꾼 수백 명입니다. 두 팀에게 같은 일을 시켜 보십시오. 첫째는 칸마다 따로 칠해도 되는 그림이고, 둘째는 앞 칸의 답이 있어야 다음 칸을 칠할 수 있는 줄 계산입니다.</p>
   <div class="panel">
     <div class="btnrow"><button type="button" class="btn primary" id="raceA">그림 색칠 (나눠서 할 수 있는 일)</button><button type="button" class="btn" id="raceB">줄 계산 (순서가 있는 일)</button></div>
@@ -155,7 +155,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </section>
 
 <section class="exp" id="memory">
-  <div class="exp-head"><span class="no">2</span><h2>계산보다 느린 배달<small>책 8장 3-4절 · 메모리 벽, HBM</small></h2></div>
+  <div class="exp-head"><span class="no">2</span><h2>계산보다 느린 배달<small>책 12.3.4절 · 메모리 벽, HBM (원판 8장 3-4절)</small></h2></div>
   <p class="q">아무리 손이 빠른 요리사(계산 장치)도 재료(데이터)가 늦게 오면 기다려야 합니다. 요리 속도와 재료 배달 속도를 바꿔 보십시오. 요리사가 얼마나 놀고 있는지 보입니다.</p>
   <div class="panel">
     <div class="controls">
@@ -170,7 +170,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </section>
 
 <section class="exp" id="power">
-  <div class="exp-head"><span class="no">3</span><h2>데이터센터의 전기<small>책 8장 3-8절 · 전력과 냉각, PUE</small></h2></div>
+  <div class="exp-head"><span class="no">3</span><h2>데이터센터의 전기<small>책 12.3.8절 · 전력과 냉각, PUE (원판 8장 3-8절)</small></h2></div>
   <p class="q">AI 데이터센터 하나를 지어 보겠습니다. GPU를 몇 개 넣을지, 칩 하나가 전기를 얼마나 먹는지, 식히는 데 전기가 얼마나 더 드는지(PUE)를 정해 보십시오.</p>
   <div class="panel">
     <div class="controls">

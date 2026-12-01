@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전략 게임 체험실</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="7장 전략적으로 생각하는 AI · 전략 게임 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
+<meta name="description" content="11장 예측하고 전략을 세우는 AI · 전략 게임 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -128,7 +128,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </svg>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">영화관으로 간 AI 리터러시 · 7장 전략적으로 생각하는 AI · 체험실</p>
+  <p class="eyebrow">영화관으로 간 AI 리터러시 · 11장 예측하고 전략을 세우는 AI · 체험실</p>
   <h1>배신할까요, 협력할까요?</h1>
   <p class="lead">코드는 없습니다. 버튼을 눌러 게임을 해 보기만 하면 됩니다. 반복되는 죄수의 딜레마와, 보상만으로 길을 배우는 강화학습을 직접 겪어 봅니다.</p>
   <div class="film">
@@ -141,7 +141,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
   <nav class="jump" aria-label="실험 바로 가기"><a href="#dilemma">실험 1 · 컴퓨터와 죄수의 딜레마</a><a href="#tournament">실험 2 · 전략 대회 열기</a><a href="#qlearn">실험 3 · 보상으로 배우는 로봇</a></nav>
 </header>
 <section class="exp" id="dilemma">
-  <div class="exp-head"><span class="no">1</span><h2>컴퓨터와 죄수의 딜레마<small>책 7장 3-2, 3-3절 · 죄수의 딜레마, 내시 균형</small></h2></div>
+  <div class="exp-head"><span class="no">1</span><h2>컴퓨터와 죄수의 딜레마<small>책 11.4.2~11.4.3절 · 죄수의 딜레마, 내시 균형 (원판 7장 3-2, 3-3절)</small></h2></div>
   <p class="q">나와 공범(컴퓨터)이 따로 조사를 받습니다. 둘 다 침묵하면 1년씩, 둘 다 자백하면 5년씩 삽니다. 한 사람만 자백하면 자백한 사람은 풀려나고 침묵한 사람은 10년을 삽니다. 이런 일이 열 번 되풀이됩니다. 형량을 가장 적게 받아 보십시오.</p>
   <div class="panel">
     <div class="controls">
@@ -155,7 +155,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </section>
 
 <section class="exp" id="tournament">
-  <div class="exp-head"><span class="no">2</span><h2>전략 대회 열기<small>책 7장 3-4절 · 액설로드 대회, 팃포탯</small></h2></div>
+  <div class="exp-head"><span class="no">2</span><h2>전략 대회 열기<small>책 11.4.4절 · 액설로드 대회, 팃포탯 (원판 7장 3-4절)</small></h2></div>
   <p class="q">1980년 정치학자 액설로드는 반복 죄수의 딜레마 프로그램 대회를 열었습니다. 여기서도 일곱 전략이 서로 한 번씩 200번씩 겨룹니다. 형량이 가장 적은 전략이 우승입니다.</p>
   <div class="panel">
     <div class="controls"><label class="check"><input type="checkbox" id="noise">가끔(5%) 실수로 반대 선택을 하기</label><button type="button" class="btn primary" id="runTour">대회 다시 열기</button></div>
@@ -166,7 +166,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </section>
 
 <section class="exp" id="qlearn">
-  <div class="exp-head"><span class="no">3</span><h2>보상으로 배우는 로봇<small>책 7장 3-5, 3-8절 · 강화학습, 보상 설계</small></h2></div>
+  <div class="exp-head"><span class="no">3</span><h2>보상으로 배우는 로봇<small>책 11.4.5, 11.4.8절 · 강화학습, 보상 설계 (원판 7장 3-5, 3-8절)</small></h2></div>
   <p class="q">로봇은 지도를 모릅니다. 깃발에 닿으면 +10점, 한 걸음마다 −0.1점만 압니다. 여러 번 해 보며 칸마다 어느 쪽이 좋은지 기억합니다. 화살표는 로봇이 배운 '이 칸에서 갈 방향'입니다.</p>
   <div class="panel">
     <div class="controls">

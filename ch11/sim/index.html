@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>감성 AI 체험실</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="11장 마음을 가진 기계? · 감성 AI 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
+<meta name="description" content="14장 마음을 가진 기계 · 감성 AI 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -128,7 +128,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
 </svg>
 <div class="wrap">
 <header class="top">
-  <p class="eyebrow">영화관으로 간 AI 리터러시 · 11장 마음을 가진 기계? · 체험실</p>
+  <p class="eyebrow">영화관으로 간 AI 리터러시 · 14장 마음을 가진 기계 · 체험실</p>
   <h1>기계는 마음을 읽을 수 있을까요?</h1>
   <p class="lead">코드는 없습니다. 문장을 쓰고 막대를 밀어 보기만 하면 됩니다. 기계가 글에서 감정을 읽는 방법과 그 한계, 사람을 닮을수록 생기는 '불쾌한 골짜기'를 겪어 봅니다.</p>
   <div class="film">
@@ -141,7 +141,7 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
   <nav class="jump" aria-label="실험 바로 가기"><a href="#sentiment">실험 1 · 글에서 감정 읽기</a><a href="#valley">실험 2 · 불쾌한 골짜기</a></nav>
 </header>
 <section class="exp" id="sentiment">
-  <div class="exp-head"><span class="no">1</span><h2>글에서 감정 읽기<small>책 11장 3-1, 3-3절 · 감성 컴퓨팅, 글의 감정 분석</small></h2></div>
+  <div class="exp-head"><span class="no">1</span><h2>글에서 감정 읽기<small>책 14.3.1, 14.3.3절 · 감성 컴퓨팅, 글의 감정 분석 (원판 11장 3-1, 3-3절)</small></h2></div>
   <p class="q">가장 단순한 감정 분석기는 '좋다'는 +, '슬프다'는 − 하는 식으로 단어 점수를 더합니다. 예시 문장을 눌러 보거나 직접 써 보십시오. 어떤 문장에서 기계가 속을까요?</p>
   <div class="panel">
     <div class="chips" id="examples"></div>
@@ -150,11 +150,11 @@ select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px
     <div class="figure" aria-hidden="true"><svg id="gauge" viewBox="0 0 640 90"></svg></div>
     <p class="big" id="sentHead"></p>
   </div>
-  <div class="box teal"><b class="t">읽는 법</b>'재미없다'처럼 뒤에 붙은 말이 뜻을 뒤집거나, '참 잘했네요'처럼 비꼬는 말은 단어만 세는 기계를 쉽게 속입니다. 요즘의 감정 분석은 4장의 언어 모델처럼 문맥 전체를 보아서 훨씬 정확합니다. 그래도 사람의 속마음까지 읽는 것은 아닙니다. 기계는 겉으로 드러난 신호를 읽을 뿐입니다.</div>
+  <div class="box teal"><b class="t">읽는 법</b>'재미없다'처럼 뒤에 붙은 말이 뜻을 뒤집거나, '참 잘했네요'처럼 비꼬는 말은 단어만 세는 기계를 쉽게 속입니다. 요즘의 감정 분석은 5장의 언어 모델처럼 문맥 전체를 보아서 훨씬 정확합니다. 그래도 사람의 속마음까지 읽는 것은 아닙니다. 기계는 겉으로 드러난 신호를 읽을 뿐입니다.</div>
 </section>
 
 <section class="exp" id="valley">
-  <div class="exp-head"><span class="no">2</span><h2>불쾌한 골짜기<small>책 11장 3-5절 · 불쾌한 골짜기</small></h2></div>
+  <div class="exp-head"><span class="no">2</span><h2>불쾌한 골짜기<small>책 14.3.5절 · 불쾌한 골짜기 (원판 11장 3-5절)</small></h2></div>
   <p class="q">로봇이 사람을 닮을수록 우리는 더 친근하게 느낍니다. 그런데 거의 사람 같아졌을 때 갑자기 섬뜩해지는 구간이 있습니다. 막대를 밀어 얼굴을 바꾸고, 내 느낌도 눌러 기록해 보십시오.</p>
   <div class="panel">
     <div class="ctl"><label for="human">사람을 닮은 정도 <span class="val" id="humanVal"></span></label><input type="range" id="human" min="0" max="100" value="30" style="width:100%"></div>
