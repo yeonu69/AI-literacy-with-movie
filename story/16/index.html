@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>16장 숨은 이야기 · AI와 함께 설계하는 미래</title><meta name="description" content="영화관으로 간 AI 리터러시 16장 웹부록: OST와 영화 속 숨은 이야기"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap"><style>:root{
+  --paper:#FBFAF6; --paper-2:#F3F1EA; --ink:#23262E; --ink-soft:#5B5F6B; --line:#C9C6BB;
+  --blue:#2F55A4; --violet:#5D6FB3; --lav:#ECEFF9;
+  --teal:#1E6E6E; --teal-bg:#E3F0F0; --amber:#9A5B12; --amber-bg:#FFF3DD; --rose:#A33E5C; --rose-bg:#FBE9EF;
+  --green:#2E7D4F; --green-bg:#E6F2EA;
+  --f-hand:"Gaegu","Nanum Pen Script","Gowun Dodum",cursive;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sketch:255px 12px 225px 14px / 14px 225px 12px 255px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--violet);font-weight:700}
+header.top{display:flex;flex-direction:column;gap:14px}
+header.top h1{font-size:clamp(34px,6vw,50px);color:var(--blue)}
+header.top .lead{max-width:64ch;color:var(--ink-soft)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px}
+nav.jump a{font-family:var(--f-hand);font-size:19px;color:var(--ink);text-decoration:none;border:1.5px dashed var(--ink-soft);border-radius:999px;padding:2px 14px;background:var(--paper)}
+nav.jump a:hover,nav.jump a:focus-visible{border-style:solid;background:var(--lav)}
+main{display:flex;flex-direction:column;gap:28px}
+h2.part{font-size:clamp(26px,4.4vw,32px);color:var(--violet);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-top:12px}
+h2.part span{color:var(--ink)}
+section.ch{display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.ch-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch-head .no{font-family:var(--f-hand);font-size:30px;color:var(--blue);line-height:1}
+.ch-head h3{font-size:clamp(21px,3.4vw,25px)}
+.ch-head small{font-size:13px;color:var(--ink-soft)}
+ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:2px;height:100%;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:10px 14px 9px}
+.card:hover,.card:focus-visible{background:var(--lav)}
+a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.card b{font-family:var(--f-hand);font-size:21px;line-height:1.25}
+.card .sub{font-size:13px;color:var(--ink-soft)}
+.card .code{font-family:var(--f-num);font-size:12px;color:#8A8D96;margin-top:auto;padding-top:4px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:0 9px;background:var(--paper-2);color:var(--ink-soft)}
+.card.rep{border-width:3px;border-color:var(--blue)} .card.rep .tag,.legend i.rep{background:var(--blue);color:#fff}
+.legend i.sup,.card.sup .tag{background:var(--lav)} .card.sup .tag{color:var(--violet)}
+.legend i.open,.card.open .tag{background:var(--amber-bg)} .card.open .tag{color:var(--amber)}
+.legend i.new,.card.new .tag{background:var(--teal-bg)} .card.new .tag{color:var(--teal)}
+.legend i.classic,.card.classic .tag{background:var(--rose-bg)} .card.classic .tag{color:var(--rose)}
+.legend i.scene,.card.scene .tag{background:var(--green-bg)} .card.scene .tag{color:var(--green)}
+footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px}
+footer a{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.legend i.anim,.card.anim .tag{background:#F4EEF3} .card.anim .tag{color:#6b2a5c}
+.top h1 .no{font-size:.7em;color:var(--violet);margin-right:6px}
+.box{position:relative;background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:22px 20px 18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.box h2{font-size:clamp(23px,3.8vw,29px);color:var(--ink)}
+.box .kind{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:1px 11px}
+.box.ost{border-color:#6b2a5c}.box.ost .kind{background:#f4eef3;color:#6b2a5c}
+.box.hid{border-color:var(--teal)}.box.hid .kind{background:var(--teal-bg);color:var(--teal)}
+.box.lab{border-color:var(--amber);border-style:dashed}.box.lab .kind{background:var(--amber-bg);color:var(--amber)}
+.box.anim .kind{background:var(--lav);color:var(--violet)}
+.pt{padding-left:12px;border-left:3px solid var(--line)}
+.pt b{margin-right:4px}
+.pt.trip b{color:var(--amber)}.pt.cam b{color:var(--blue)}.pt.sci b{color:#6b2a5c}.pt.more b{color:var(--violet)}.pt.listen b{color:var(--teal)}.pt.link b{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}
+.btn{display:inline-block;font-family:var(--f-hand);font-weight:700;font-size:20px;text-decoration:none;color:#fff;background:#6b2a5c;border:2px solid var(--ink);border-radius:var(--sketch);padding:4px 16px;cursor:pointer}
+button.btn{font-family:var(--f-hand)}
+.btn.alt{background:var(--blue)}.btn.ghost{background:#fff;color:var(--ink)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.1)}
+.hint{font-size:13px;color:var(--ink-soft);flex:1 1 260px}
+.hint code,code{font-family:var(--f-num);font-size:12px;background:var(--paper-2);padding:0 4px;border-radius:4px;word-break:break-word}
+.places{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px}
+.places a{font-size:14px;color:var(--ink);text-decoration:none;border:1.5px dashed var(--amber);border-radius:999px;padding:1px 12px;background:var(--amber-bg)}
+.places a:hover{border-style:solid}
+details summary{cursor:pointer;font-size:14px;color:var(--ink-soft)}
+ul.src{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink-soft)} ul.src li.warn{color:var(--amber)} ul.src a{color:var(--blue)}
+.note{font-size:12px;color:var(--ink-soft)}
+.labbox{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.labbox label{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px}
+.labbox input[type=range]{flex:1 1 180px;accent-color:var(--amber)}
+.labbox .out{font-family:var(--f-num);font-size:15px}
+.labbox .big{font-family:var(--f-hand);font-size:28px;color:var(--amber);line-height:1.2}
+.labbox svg,.labbox canvas{width:100%;height:auto;display:block;background:#fff;border:1.5px solid var(--ink);border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.steps i{height:22px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.steps i.acc{background:var(--amber-bg)} .steps i.off{opacity:.15} .steps i.on{background:var(--amber)}
+.digits{font-family:var(--f-num);font-size:12px;word-break:break-all;max-height:120px;overflow:auto;background:#fff;border:1px solid var(--line);padding:6px;border-radius:6px}
+nav.pager{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-hand);font-size:20px}
+nav.pager a{color:var(--blue);text-decoration:none}
+ul.cards.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card b.h2{font-size:18px;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chips i{font-style:normal;font-size:12px;background:var(--paper-2);border-radius:999px;padding:0 8px;color:var(--ink-soft)}
+</style></head><body><div class="wrap">
+<header class="top"><span class="eyebrow">영화관으로 간 AI 리터러시 · 숨은 이야기 체험실</span>
+<h1><span class="no">16장</span> AI와 함께 설계하는 미래</h1>
+<p class="lead">책의 [OST 속 숨은 이야기]와 [영화 속 숨은 이야기] 상자를 웹에서 이어 봅니다. 음악은 공식 영상으로, 촬영지는 지도로 찾아가고, 숨은 과학은 직접 만져 봅니다.</p>
+<nav class="jump"><a href="#ost">OST</a><a href="#story">숨은 이야기</a><a href="#anim">애니메이션</a></nav></header>
+<main><section class="box ost" id="ost"><span class="kind">OST 속 숨은 이야기</span><h2>줄거리 대신 받은 편지 한 장</h2>
+<p>「인터스텔라」(2014)를 만들기 전, 크리스토퍼 놀런 감독은 한스 짐머에게 한 쪽짜리 편지를 건넸습니다. 우주 이야기라는 말은 없었습니다. 아버지가 아이를 두고 떠나는 이야기만 담겨 있었습니다. 짐머는 그 편지를 읽고 짧은 곡을 썼습니다. 놀런은 그 곡을 듣고서야 영화가 어떤 이야기인지 들려주었다고 합니다.</p><p>영화의 웅장한 오르간 소리는 영국 런던 템플 교회의 1926년산 파이프 오르간에서 나왔습니다. 교회 음악 감독이던 오르가니스트 로저 세이어가 연주했습니다. 이 음악은 아카데미 음악상 후보에 올랐습니다.</p><p class="pt link"><b>이 장과 이어지는 점</b> 우주선과 블랙홀보다 먼저 음악이 붙잡은 것은 아버지와 딸의 마음이었습니다. 16장에서 AI와 함께 미래를 설계할 때도, 기술보다 먼저 물어야 할 것은 &#x27;누구를 위한 설계인가&#x27;입니다.</p>
+<div class="actions"><a class="btn" href="../../ost/16/">♪ 음악 들으러 가기</a><span class="hint">유튜브에서 <code>Interstellar main theme Hans Zimmer</code>를 찾습니다. 음반사·작곡가·영화사 공식 채널의 영상을 골라 들어 주세요.</span></div></section><section class="box hid" id="story"><span class="kind">영화 속 숨은 이야기</span><h2>아이슬란드의 빙하와 요르단의 붉은 사막</h2>
+<p>「인터스텔라」(2014)에서 만 박사의 얼음 행성은 아이슬란드 남부의 스비나펠스요쿨 빙하에서 찍었습니다. 물과 얼음의 행성 장면도 아이슬란드에서 찍었습니다. 놀런 감독은 파란 화면 앞 촬영을 싫어했습니다. 그래서 우주선 세트의 창밖에 거대한 막을 걸고 우주 영상을 비추었습니다. 배우들은 상상 대신 눈앞의 별과 블랙홀을 보며 연기했습니다.</p><p>「마션」(2015)의 화성은 요르단의 와디 럼 사막입니다. 붉은 모래와 바위산이 끝없이 이어지는 곳입니다. 1962년 「아라비아의 로렌스」도 이곳에서 찍었습니다. 와디 럼은 2011년 자연과 문화를 함께 인정받은 유네스코 세계 유산이 되었습니다.</p><p class="pt cam"><b>카메라 뒤 이야기</b> 촬영 감독 호이테 반 호이테마는 무거운 아이맥스 카메라를 대부분 어깨에 메고 찍었습니다. 큰 화면용 카메라로 오히려 &#x27;가깝고 친밀한&#x27; 장면을 찍고 싶었다고 말했습니다. 모래 폭풍 장면은 다큐멘터리 「더스트 볼」에서 영감을 얻었습니다.</p><p class="pt trip"><b>여행 메모</b> 와디 럼에서는 베두인 마을의 사막 캠프에 묵으며 별을 볼 수 있습니다. 아이슬란드의 빙하는 갈라진 틈이 많아 반드시 공인 가이드와 함께 올라야 합니다. 빙하는 해마다 조금씩 물러나고 있어, 영화 속 풍경도 이미 달라졌습니다.</p><div class="places"><b>지도에서 찾아보기</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Sv%C3%ADnafellsj%C3%B6kull" target="_blank" rel="noopener">📍 스비나펠스요쿨 빙하 (아이슬란드)</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Wadi%20Rum%2C%20Jordan" target="_blank" rel="noopener">📍 와디 럼 (요르단)</a></div>
+<details><summary>확인한 자료 7건</summary><ul class="src"><li class="">✔ 만 박사 행성 = 스비나펠스요쿨, 물·얼음 행성 아이슬란드 · <a href="https://www.movie-locations.com/movies/i/Interstellar.php" target="_blank" rel="noopener">movie-locations.com</a></li><li class="">✔ 놀런은 블루스크린을 싫어함, 창밖에 대형 막을 걸고 영사 · <a href="https://www.slashfilm.com/1124812/christopher-nolan-used-a-tried-and-true-trick-to-send-interstellars-ships-into-space" target="_blank" rel="noopener">slashfilm.com</a></li><li class="">✔ 반 호이테마 아이맥스 핸드헬드, &#x27;훨씬 친밀하고 유연하게&#x27;, 켄 번스 「더스트 볼」 · <a href="https://www.denofgeek.com/movies/interview-interstellar-cinematographer-hoyte-van-hoytema/" target="_blank" rel="noopener">denofgeek.com</a></li><li class="">✔ 마션 화성 = 와디 럼(헝가리 코르다 스튜디오 기반) · <a href="https://movie-locations.com/movies/m/Martian.php" target="_blank" rel="noopener">movie-locations.com</a></li><li class="">✔ 와디 럼 보호구역 2011년 복합 유산 등재 · <a href="https://whc.unesco.org/es/list/1377/" target="_blank" rel="noopener">whc.unesco.org</a></li><li class="">✔ 「아라비아의 로렌스」 와디 럼 촬영 · <a href="https://en.wikipedia.org/wiki/Wadi_Rum" target="_blank" rel="noopener">en.wikipedia.org</a></li><li class="warn">△ 사막 캠프·빙하 가이드·빙하 후퇴는 일반 여행 정보 → 출간 전 관광청 자료로 확인</li></ul><p class="note">✔ 자료에서 직접 확인 · △ 책을 내기 전에 다시 확인할 항목</p></details></section><section class="box anim" id="anim"><span class="kind">애니메이션으로 보기</span><h2>이 장의 애니메이션 예고편</h2><p>책의 [애니메이션으로 보기] 상자에 나오는 작품입니다. 줄거리와 대화는 책에서 읽고, 예고편은 여기서 보세요.</p><ul class="cards"><li><a class="card new" href="../../m/iron-giant/"><span class="tag">애니메이션으로 보기</span><b>아이언 자이언트</b><span class="sub">The Iron Giant · 1999</span><span class="sub">브래드 버드 감독 · 워너 브라더스</span><span class="code">예고편 보기 →</span></a></li><li><a class="card new" href="../../m/next-gen/"><span class="tag">애니메이션으로 보기</span><b>넥스트 젠</b><span class="sub">Next Gen · 2018</span><span class="sub">넷플릭스 애니메이션</span><span class="code">예고편 보기 →</span></a></li></ul></section></main>
+<nav class="pager"><a href="../15/">← 15장</a><a href="../">전체 목록</a><a href="../17/">17장 →</a></nav>
+<footer><p>영화 장면 사진과 노래 가사는 싣지 않습니다. 음악과 예고편은 유튜브 검색으로 이어 두었으니 공식 채널의 영상을 골라 보세요. (2026년 12월 현재)</p>
+<div class="links"><a href="../../">웹부록 첫 화면</a><a href="../../trailers/#c16">이 장의 예고편 모음</a><a href="../../sim/">장별 체험실</a></div></footer>
+</div><script>(function(){
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild;};
+const fmt=(x,d=2)=>Number(x).toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const L={};
+
+L.mirror=function(el){
+  el.innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="모형 도시와 배우가 합쳐진 화면">
+  <defs><clipPath id="cm"><rect id="rm" x="0" y="0" width="200" height="220"/></clipPath><clipPath id="ca"><rect id="ra" x="200" y="0" width="200" height="220"/></clipPath></defs>
+  <g clip-path="url(#cm)"><rect width="400" height="220" fill="#ECEFF9"/>
+   ${[[20,60],[70,30],[120,80],[170,15],[220,50],[270,25],[320,70],[360,40]].map(([x,y])=>`<rect x="${x}" y="${y}" width="38" height="${220-y}" fill="#5D6FB3" stroke="#23262E" stroke-width="1.5"/>`+Array.from({length:6},(_,i)=>`<rect x="${x+8}" y="${y+12+i*22}" width="8" height="8" fill="#FFF3DD"/><rect x="${x+22}" y="${y+12+i*22}" width="8" height="8" fill="#FFF3DD"/>`).join('')).join('')}
+   <text x="10" y="18" font-size="13" fill="#23262E">거울에 비친 모형</text></g>
+  <g clip-path="url(#ca)"><rect width="400" height="220" fill="#FFF8EC"/><rect y="170" width="400" height="50" fill="#E3D6BF"/>
+   ${[120,200,280].map(x=>`<g stroke="#23262E" stroke-width="3" fill="none"><circle cx="${x}" cy="118" r="10" fill="#fff"/><path d="M${x} 128v26M${x} 154l-10 18M${x} 154l10 18M${x-12} 138h24"/></g>`).join('')}
+   <text x="390" y="18" font-size="13" text-anchor="end" fill="#23262E">유리 너머의 배우</text></g>
+  <line id="lm" x1="200" x2="200" y1="0" y2="220" stroke="#9A5B12" stroke-width="2" stroke-dasharray="5 4"/></svg>
+  <label>은을 긁어낸 넓이 <input type="range" min="0" max="100" value="50"><span class="out"></span></label>
+  <p class="note">왼쪽(은이 남은 곳)은 거울이라 옆에 놓인 모형이 비치고, 오른쪽(긁어낸 곳)은 투명해서 뒤쪽 무대의 배우가 보입니다. 경계를 잘 맞추면 관객은 한 장면으로 봅니다.</p>`;
+  const r=el.querySelector('input'),o=el.querySelector('.out');
+  const up=()=>{const x=400-4*r.value;el.querySelector('#rm').setAttribute('width',x);const ra=el.querySelector('#ra');ra.setAttribute('x',x);ra.setAttribute('width',400-x);const l=el.querySelector('#lm');l.setAttribute('x1',x);l.setAttribute('x2',x);o.textContent=r.value+'%';};
+  r.oninput=up;up();
+};
+
+L.elo=function(el){
+  el.innerHTML=`<label>내 점수 <input type="range" min="800" max="2800" step="10" value="1600" data-k="a"><span class="out" data-o="a"></span></label>
+  <label>상대 점수 <input type="range" min="800" max="2800" step="10" value="1800" data-k="b"><span class="out" data-o="b"></span></label>
+  <div>내가 이길 기대 확률 <span class="big" data-o="e"></span></div>
+  <div class="row"><button class="btn alt" data-r="1">내가 이김</button><button class="btn ghost" data-r="0.5">비김</button><button class="btn ghost" data-r="0">내가 짐</button></div>
+  <p class="out" data-o="msg"></p>`;
+  const a=el.querySelector('[data-k=a]'),b=el.querySelector('[data-k=b]'),O=k=>el.querySelector(`[data-o=${k}]`);
+  const E=()=>1/(1+Math.pow(10,(b.value-a.value)/400));
+  const up=()=>{O('a').textContent=a.value;O('b').textContent=b.value;O('e').textContent=fmt(E()*100,1)+'%';};
+  el.querySelectorAll('[data-r]').forEach(btn=>btn.onclick=()=>{const s=+btn.dataset.r,e=E(),d=Math.round(32*(s-e));
+    O('msg').textContent=`기대 ${fmt(e,2)} → 결과 ${s} · 내 점수 ${d>=0?'+':''}${d}, 상대 ${-d>=0?'+':''}${-d}`;
+    a.value=+a.value+d;b.value=+b.value-d;up();});
+  a.oninput=b.oninput=up;up();
+};
+
+L.rhythm=function(el){
+  el.innerHTML=`<div class="row"><button class="btn alt" data-p="16">▶ 보통 박자 16/16</button><button class="btn" data-p="13">▶ 13/16 박자</button><button class="btn ghost" data-p="0">■ 멈춤</button></div>
+  <div class="steps">${Array.from({length:16},()=>'<i></i>').join('')}</div>
+  <p class="note">한 칸은 16분음표 하나입니다. 13/16은 마지막 세 칸이 비어서 다음 마디가 조금 일찍 시작합니다. 그 '조급함'이 절뚝거리는 느낌을 만듭니다.</p>`;
+  let ctx,timer,step=0,len=16;const cells=[...el.querySelectorAll('.steps i')];
+  const ACC={16:[0,4,8,12],13:[0,3,6,9,11]};
+  const hit=(t,acc)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=acc?'square':'triangle';o.frequency.setValueAtTime(acc?110:220,t);o.frequency.exponentialRampToValueAtTime(acc?55:180,t+0.08);
+    g.gain.setValueAtTime(acc?0.35:0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.12);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+0.13);};
+  const draw=()=>cells.forEach((c,i)=>{c.className=(i>=len?'off ':'')+(ACC[len].includes(i)?'acc ':'')+(i===step?'on':'');});
+  const stop=()=>{clearInterval(timer);timer=null;};
+  el.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{stop();const p=+btn.dataset.p;if(!p){step=-1;draw();return;}
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();len=p;step=0;
+    timer=setInterval(()=>{hit(ctx.currentTime+0.01,ACC[len].includes(step));draw();step=(step+1)%len;},125);});
+  len=16;step=-1;draw();
+};
+
+L.gravity=function(el){
+  el.innerHTML=`<label>반지름 <input type="range" min="2" max="250" value="6" data-k="r"><span class="out" data-o="r"></span></label>
+  <label>1분에 도는 횟수 <input type="range" min="0.5" max="30" step="0.5" value="3" data-k="w"><span class="out" data-o="w"></span></label>
+  <div>바깥 벽에서 느끼는 힘 <span class="big" data-o="g"></span></div><p class="out" data-o="need"></p>
+  <p class="note">계산식: 원심 가속도 = (각속도)² × 반지름. 지구 중력 9.8 m/s²와 견줍니다.</p>`;
+  const r=el.querySelector('[data-k=r]'),w=el.querySelector('[data-k=w]'),O=k=>el.querySelector(`[data-o=${k}]`);
+  const up=()=>{const R=+r.value,W=+w.value*2*Math.PI/60,g=W*W*R/9.8;O('r').textContent=R+' m';O('w').textContent=w.value+' 바퀴';
+    O('g').textContent='지구 중력의 '+fmt(g,2)+'배';const need=60/(2*Math.PI)*Math.sqrt(9.8/R);
+    O('need').textContent=`반지름 ${R} m에서 지구와 같은 힘을 내려면 1분에 약 ${fmt(need,1)}바퀴 돌아야 합니다. 반지름이 클수록 천천히 돌아도 됩니다.`;};
+  r.oninput=w.oninput=up;up();
+};
+
+L.fps=function(el){
+  el.innerHTML=`<canvas width="640" height="240" aria-label="1초에 24, 60, 120장으로 움직이는 공"></canvas>
+  <div class="row"><button class="btn ghost" data-s="1">보통 속도</button><button class="btn ghost" data-s="2.5">빠르게</button></div>`;
+  const cv=el.querySelector('canvas'),c=cv.getContext('2d'),L3=[24,60,120];let sp=1,t0=performance.now();
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sp=+b.dataset.s;});
+  const loop=(now)=>{const t=(now-t0)/1000;c.fillStyle='#fff';c.fillRect(0,0,640,240);
+    L3.forEach((f,i)=>{const y=45+i*75,tq=Math.floor(t*f)/f,x=40+((tq*220*sp)%560);
+      c.strokeStyle='#C9C6BB';c.beginPath();c.moveTo(20,y);c.lineTo(620,y);c.stroke();
+      c.fillStyle=['#A33E5C','#2F55A4','#1E6E6E'][i];c.beginPath();c.arc(x,y,14,0,7);c.fill();
+      c.fillStyle='#23262E';c.font='15px sans-serif';c.fillText(`1초에 ${f}장`+(f===24?' (보통 영화)':f===120?' (제미니 맨)':''),20,y-22);});
+    requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
+};
+
+L.pi=function(el){
+  el.innerHTML=`<div class="row"><button class="btn alt">원주율 2,037자리 계산하기</button></div><div class="big" data-o="t"></div><p class="out" data-o="cmp"></p><div class="digits" hidden></div>
+  <p class="note">마친 공식(π = 16·arctan(1/5) − 4·arctan(1/239))을 큰 정수로 계산합니다. 1949년 에니악도 이 공식을 썼습니다.</p>`;
+  const O=k=>el.querySelector(`[data-o=${k}]`),dv=el.querySelector('.digits');
+  el.querySelector('button').onclick=()=>{
+    const N=2037,G=10n,S=10n**BigInt(N+G.toString().length+10);
+    const at=(x)=>{x=BigInt(x);let sum=0n,term=S/x,n=1n,sign=1n,x2=x*x;while(term){sum+=sign*(term/n);term/=x2;n+=2n;sign=-sign;}return sum;};
+    const t=performance.now();const p=16n*at(5)-4n*at(239);const ms=performance.now()-t;
+    const s=p.toString();const d='3.'+s.slice(1,N+1);
+    O('t').textContent=`${fmt(ms,1)}밀리초`;const r=70*3600*1000/Math.max(ms,0.01);
+    O('cmp').textContent=`에니악 약 70시간 ↔ 이 기기 ${fmt(ms/1000,4)}초 · 약 ${Math.round(r).toLocaleString('ko-KR')}배 빠릅니다.`;
+    dv.hidden=false;dv.textContent=d;};
+};
+
+L.radio=function(el){
+  const EV=[[1920,'세계 첫 정규 라디오 방송들이 시작된 무렵'],[1936,'정규 텔레비전 방송이 막 시작된 무렵'],[1969,'아폴로 11호 달 착륙 중계'],[1997,'영화 「콘택트」가 개봉한 해'],[2002,'한일 월드컵 중계'],[2026,'지금']];
+  el.innerHTML=`<label>지구에서 거리 <input type="range" min="0" max="110" value="29"><span class="out"></span></label>
+  <div>지금 그곳에 막 닿는 방송 <span class="big" data-o="y"></span></div><p class="out" data-o="ev"></p>
+  <p class="note">가장 가까운 별(프록시마 센타우리)은 약 4.2광년, 은하수의 지름은 약 10만 광년입니다. 지구에서 나간 전파는 멀리 갈수록 아주 약해져, 실제로 알아듣기는 매우 어렵습니다.</p>`;
+  const r=el.querySelector('input'),o=el.querySelector('.out'),Y=el.querySelector('[data-o=y]'),V=el.querySelector('[data-o=ev]');
+  const up=()=>{const d=+r.value,y=2026-d;o.textContent=d+' 광년';
+    if(y<1920){Y.textContent='아직 없음';V.textContent='1920년 무렵보다 오래된 정규 방송은 없으니, 이곳까지는 지구의 방송이 아직 닿지 않았습니다.';return;}
+    Y.textContent=y+'년 방송';let best=EV.reduce((a,e)=>Math.abs(e[0]-y)<Math.abs(a[0]-y)?e:a);V.textContent=`가까운 사건: ${best[0]}년, ${best[1]}.`;};
+  r.oninput=up;up();
+};
+
+document.querySelectorAll('[data-lab]').forEach(el=>{const f=L[el.dataset.lab];if(f)f(el);});
+})();
+</script></body></html>

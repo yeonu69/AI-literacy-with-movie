@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>9장 숨은 이야기 · 만들고 가려내기: 포스터·영상과 딥페이크</title><meta name="description" content="영화관으로 간 AI 리터러시 9장 웹부록: OST와 영화 속 숨은 이야기"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap"><style>:root{
+  --paper:#FBFAF6; --paper-2:#F3F1EA; --ink:#23262E; --ink-soft:#5B5F6B; --line:#C9C6BB;
+  --blue:#2F55A4; --violet:#5D6FB3; --lav:#ECEFF9;
+  --teal:#1E6E6E; --teal-bg:#E3F0F0; --amber:#9A5B12; --amber-bg:#FFF3DD; --rose:#A33E5C; --rose-bg:#FBE9EF;
+  --green:#2E7D4F; --green-bg:#E6F2EA;
+  --f-hand:"Gaegu","Nanum Pen Script","Gowun Dodum",cursive;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sketch:255px 12px 225px 14px / 14px 225px 12px 255px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--violet);font-weight:700}
+header.top{display:flex;flex-direction:column;gap:14px}
+header.top h1{font-size:clamp(34px,6vw,50px);color:var(--blue)}
+header.top .lead{max-width:64ch;color:var(--ink-soft)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px}
+nav.jump a{font-family:var(--f-hand);font-size:19px;color:var(--ink);text-decoration:none;border:1.5px dashed var(--ink-soft);border-radius:999px;padding:2px 14px;background:var(--paper)}
+nav.jump a:hover,nav.jump a:focus-visible{border-style:solid;background:var(--lav)}
+main{display:flex;flex-direction:column;gap:28px}
+h2.part{font-size:clamp(26px,4.4vw,32px);color:var(--violet);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-top:12px}
+h2.part span{color:var(--ink)}
+section.ch{display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.ch-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ch-head .no{font-family:var(--f-hand);font-size:30px;color:var(--blue);line-height:1}
+.ch-head h3{font-size:clamp(21px,3.4vw,25px)}
+.ch-head small{font-size:13px;color:var(--ink-soft)}
+ul.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:2px;height:100%;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:10px 14px 9px}
+.card:hover,.card:focus-visible{background:var(--lav)}
+a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.card b{font-family:var(--f-hand);font-size:21px;line-height:1.25}
+.card .sub{font-size:13px;color:var(--ink-soft)}
+.card .code{font-family:var(--f-num);font-size:12px;color:#8A8D96;margin-top:auto;padding-top:4px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:0 9px;background:var(--paper-2);color:var(--ink-soft)}
+.card.rep{border-width:3px;border-color:var(--blue)} .card.rep .tag,.legend i.rep{background:var(--blue);color:#fff}
+.legend i.sup,.card.sup .tag{background:var(--lav)} .card.sup .tag{color:var(--violet)}
+.legend i.open,.card.open .tag{background:var(--amber-bg)} .card.open .tag{color:var(--amber)}
+.legend i.new,.card.new .tag{background:var(--teal-bg)} .card.new .tag{color:var(--teal)}
+.legend i.classic,.card.classic .tag{background:var(--rose-bg)} .card.classic .tag{color:var(--rose)}
+.legend i.scene,.card.scene .tag{background:var(--green-bg)} .card.scene .tag{color:var(--green)}
+footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px}
+footer a{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.legend i.anim,.card.anim .tag{background:#F4EEF3} .card.anim .tag{color:#6b2a5c}
+.top h1 .no{font-size:.7em;color:var(--violet);margin-right:6px}
+.box{position:relative;background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:22px 20px 18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.box h2{font-size:clamp(23px,3.8vw,29px);color:var(--ink)}
+.box .kind{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:1px 11px}
+.box.ost{border-color:#6b2a5c}.box.ost .kind{background:#f4eef3;color:#6b2a5c}
+.box.hid{border-color:var(--teal)}.box.hid .kind{background:var(--teal-bg);color:var(--teal)}
+.box.lab{border-color:var(--amber);border-style:dashed}.box.lab .kind{background:var(--amber-bg);color:var(--amber)}
+.box.anim .kind{background:var(--lav);color:var(--violet)}
+.pt{padding-left:12px;border-left:3px solid var(--line)}
+.pt b{margin-right:4px}
+.pt.trip b{color:var(--amber)}.pt.cam b{color:var(--blue)}.pt.sci b{color:#6b2a5c}.pt.more b{color:var(--violet)}.pt.listen b{color:var(--teal)}.pt.link b{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:4px}
+.btn{display:inline-block;font-family:var(--f-hand);font-weight:700;font-size:20px;text-decoration:none;color:#fff;background:#6b2a5c;border:2px solid var(--ink);border-radius:var(--sketch);padding:4px 16px;cursor:pointer}
+button.btn{font-family:var(--f-hand)}
+.btn.alt{background:var(--blue)}.btn.ghost{background:#fff;color:var(--ink)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.1)}
+.hint{font-size:13px;color:var(--ink-soft);flex:1 1 260px}
+.hint code,code{font-family:var(--f-num);font-size:12px;background:var(--paper-2);padding:0 4px;border-radius:4px;word-break:break-word}
+.places{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:4px}
+.places a{font-size:14px;color:var(--ink);text-decoration:none;border:1.5px dashed var(--amber);border-radius:999px;padding:1px 12px;background:var(--amber-bg)}
+.places a:hover{border-style:solid}
+details summary{cursor:pointer;font-size:14px;color:var(--ink-soft)}
+ul.src{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink-soft)} ul.src li.warn{color:var(--amber)} ul.src a{color:var(--blue)}
+.note{font-size:12px;color:var(--ink-soft)}
+.labbox{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.labbox label{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px}
+.labbox input[type=range]{flex:1 1 180px;accent-color:var(--amber)}
+.labbox .out{font-family:var(--f-num);font-size:15px}
+.labbox .big{font-family:var(--f-hand);font-size:28px;color:var(--amber);line-height:1.2}
+.labbox svg,.labbox canvas{width:100%;height:auto;display:block;background:#fff;border:1.5px solid var(--ink);border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.steps i{height:22px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.steps i.acc{background:var(--amber-bg)} .steps i.off{opacity:.15} .steps i.on{background:var(--amber)}
+.digits{font-family:var(--f-num);font-size:12px;word-break:break-all;max-height:120px;overflow:auto;background:#fff;border:1px solid var(--line);padding:6px;border-radius:6px}
+nav.pager{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-hand);font-size:20px}
+nav.pager a{color:var(--blue);text-decoration:none}
+ul.cards.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card b.h2{font-size:18px;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chips i{font-style:normal;font-size:12px;background:var(--paper-2);border-radius:999px;padding:0 8px;color:var(--ink-soft)}
+</style></head><body><div class="wrap">
+<header class="top"><span class="eyebrow">영화관으로 간 AI 리터러시 · 숨은 이야기 체험실</span>
+<h1><span class="no">9장</span> 만들고 가려내기: 포스터·영상과 딥페이크</h1>
+<p class="lead">책의 [OST 속 숨은 이야기]와 [영화 속 숨은 이야기] 상자를 웹에서 이어 봅니다. 음악은 공식 영상으로, 촬영지는 지도로 찾아가고, 숨은 과학은 직접 만져 봅니다.</p>
+<nav class="jump"><a href="#ost">OST</a><a href="#story">숨은 이야기</a></nav></header>
+<main><section class="box ost" id="ost"><span class="kind">OST 속 숨은 이야기</span><h2>&#x27;음악&#x27;이라고 부를 수 없었던 첫 전자 음악</h2>
+<p>1956년 SF 영화 「금지된 행성」에는 로봇 &#x27;로비&#x27;가 나옵니다. 이 영화의 소리는 루이스와 베베 배런 부부가 직접 만든 전자 회로에서 나왔습니다. 회로에 과부하를 걸어 타 버릴 때까지 소리를 뽑아냈기 때문에, 같은 소리를 두 번 다시 만들 수 없었습니다. 오늘날 이 작품은 영화 역사상 첫 완전 전자 음악으로 인정받습니다.</p><p>그런데 영화 자막에는 &#x27;음악&#x27;이 아니라 &#x27;전자 음조(Electronic Tonalities)&#x27;라고 적혔습니다. 부부가 음악가 조합 회원이 아니었기 때문에 조합 쪽 변호사가 표현을 바꾸게 했습니다. 그 탓에 이 영화는 아카데미 음악 부문 심사 대상에도 오르지 못했습니다.</p><p class="pt link"><b>이 장과 이어지는 점</b> 새로운 도구로 만든 작품을 &#x27;창작&#x27;이라고 부를 수 있는가, 70년 전에도 같은 질문이 있었습니다. 9장에서 본 AI 포스터와 영상의 저작권 논쟁과 견주어 생각해 보세요.</p>
+<div class="actions"><a class="btn" href="../../ost/09/">♪ 음악 들으러 가기</a><span class="hint">유튜브에서 <code>Forbidden Planet 1956 electronic tonalities Barron</code>를 찾습니다. 음반사·작곡가·영화사 공식 채널의 영상을 골라 들어 주세요.</span></div></section><section class="box hid" id="story"><span class="kind">영화 속 숨은 이야기</span><h2>세상에서 가장 비싼 영화 포스터</h2>
+<p>극장 로비의 포스터 가운데 가장 비싸게 팔린 것은 「메트로폴리스」(1927)의 포스터입니다. 1926년 독일 화가 하인츠 슐츠-노이담이 그렸습니다. 빛나는 마천루 앞에 금속 여인 로봇 마리아가 서 있는 그림입니다. 2005년 11월 15일 런던의 한 갤러리가 미국 수집가에게 69만 달러에 팔았고, 기네스 세계 기록에 &#x27;가장 비싼 영화 포스터&#x27;로 올랐습니다.</p><p>이렇게 비싼 까닭은 남은 것이 거의 없기 때문입니다. 원본은 네 장만 남아 있는 것으로 알려져 있습니다. 한 장은 뉴욕 현대 미술관(MoMA)이, 한 장은 베를린 영화 박물관이 갖고 있습니다.</p><p class="pt link"><b>이 장과 이어지는 점</b> 한 장의 포스터가 백 년 동안 영화의 얼굴이 되었습니다. AI로 포스터를 만들 때도 &#x27;한눈에 기억되는 한 장면&#x27;을 먼저 고르는 연습을 해 보세요. 유명한 그림을 그대로 흉내 내면 저작권 문제가 생길 수 있다는 점도 기억합니다.</p>
+<details><summary>확인한 자료 3건</summary><ul class="src"><li class="">✔ 2005-11-15 Reel Poster Gallery → 미국 수집가 $690,000(£393,300), 네 장 현존(MoMA, 베를린 영화 박물관, 개인) · <a href="https://www.guinnessworldrecords.com/world-records/most-expensive-poster-for-a-film" target="_blank" rel="noopener">guinnessworldrecords.com</a></li><li class="">✔ MoMA 소장, 1926년 작 · <a href="https://www.moma.org/collection/works/88251?locale=en" target="_blank" rel="noopener">moma.org</a></li><li class="warn">△ 기네스 요약란에는 &#x27;690000 파운드&#x27;로 잘못 적혀 있음 → 본문 수치(69만 달러) 사용. 2012년 더 비싼 개인 거래 보도가 있어 &#x27;현재 최고&#x27; 여부 출간 전 재확인 · <a href="https://en.wikipedia.org/wiki/Heinz_Schulz-Neudamm" target="_blank" rel="noopener">en.wikipedia.org</a></li></ul><p class="note">✔ 자료에서 직접 확인 · △ 책을 내기 전에 다시 확인할 항목</p></details></section></main>
+<nav class="pager"><a href="../08/">← 8장</a><a href="../">전체 목록</a><a href="../10/">10장 →</a></nav>
+<footer><p>영화 장면 사진과 노래 가사는 싣지 않습니다. 음악과 예고편은 유튜브 검색으로 이어 두었으니 공식 채널의 영상을 골라 보세요. (2026년 12월 현재)</p>
+<div class="links"><a href="../../">웹부록 첫 화면</a><a href="../../trailers/#c9">이 장의 예고편 모음</a><a href="../../sim/">장별 체험실</a></div></footer>
+</div><script>(function(){
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild;};
+const fmt=(x,d=2)=>Number(x).toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const L={};
+
+L.mirror=function(el){
+  el.innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="모형 도시와 배우가 합쳐진 화면">
+  <defs><clipPath id="cm"><rect id="rm" x="0" y="0" width="200" height="220"/></clipPath><clipPath id="ca"><rect id="ra" x="200" y="0" width="200" height="220"/></clipPath></defs>
+  <g clip-path="url(#cm)"><rect width="400" height="220" fill="#ECEFF9"/>
+   ${[[20,60],[70,30],[120,80],[170,15],[220,50],[270,25],[320,70],[360,40]].map(([x,y])=>`<rect x="${x}" y="${y}" width="38" height="${220-y}" fill="#5D6FB3" stroke="#23262E" stroke-width="1.5"/>`+Array.from({length:6},(_,i)=>`<rect x="${x+8}" y="${y+12+i*22}" width="8" height="8" fill="#FFF3DD"/><rect x="${x+22}" y="${y+12+i*22}" width="8" height="8" fill="#FFF3DD"/>`).join('')).join('')}
+   <text x="10" y="18" font-size="13" fill="#23262E">거울에 비친 모형</text></g>
+  <g clip-path="url(#ca)"><rect width="400" height="220" fill="#FFF8EC"/><rect y="170" width="400" height="50" fill="#E3D6BF"/>
+   ${[120,200,280].map(x=>`<g stroke="#23262E" stroke-width="3" fill="none"><circle cx="${x}" cy="118" r="10" fill="#fff"/><path d="M${x} 128v26M${x} 154l-10 18M${x} 154l10 18M${x-12} 138h24"/></g>`).join('')}
+   <text x="390" y="18" font-size="13" text-anchor="end" fill="#23262E">유리 너머의 배우</text></g>
+  <line id="lm" x1="200" x2="200" y1="0" y2="220" stroke="#9A5B12" stroke-width="2" stroke-dasharray="5 4"/></svg>
+  <label>은을 긁어낸 넓이 <input type="range" min="0" max="100" value="50"><span class="out"></span></label>
+  <p class="note">왼쪽(은이 남은 곳)은 거울이라 옆에 놓인 모형이 비치고, 오른쪽(긁어낸 곳)은 투명해서 뒤쪽 무대의 배우가 보입니다. 경계를 잘 맞추면 관객은 한 장면으로 봅니다.</p>`;
+  const r=el.querySelector('input'),o=el.querySelector('.out');
+  const up=()=>{const x=400-4*r.value;el.querySelector('#rm').setAttribute('width',x);const ra=el.querySelector('#ra');ra.setAttribute('x',x);ra.setAttribute('width',400-x);const l=el.querySelector('#lm');l.setAttribute('x1',x);l.setAttribute('x2',x);o.textContent=r.value+'%';};
+  r.oninput=up;up();
+};
+
+L.elo=function(el){
+  el.innerHTML=`<label>내 점수 <input type="range" min="800" max="2800" step="10" value="1600" data-k="a"><span class="out" data-o="a"></span></label>
+  <label>상대 점수 <input type="range" min="800" max="2800" step="10" value="1800" data-k="b"><span class="out" data-o="b"></span></label>
+  <div>내가 이길 기대 확률 <span class="big" data-o="e"></span></div>
+  <div class="row"><button class="btn alt" data-r="1">내가 이김</button><button class="btn ghost" data-r="0.5">비김</button><button class="btn ghost" data-r="0">내가 짐</button></div>
+  <p class="out" data-o="msg"></p>`;
+  const a=el.querySelector('[data-k=a]'),b=el.querySelector('[data-k=b]'),O=k=>el.querySelector(`[data-o=${k}]`);
+  const E=()=>1/(1+Math.pow(10,(b.value-a.value)/400));
+  const up=()=>{O('a').textContent=a.value;O('b').textContent=b.value;O('e').textContent=fmt(E()*100,1)+'%';};
+  el.querySelectorAll('[data-r]').forEach(btn=>btn.onclick=()=>{const s=+btn.dataset.r,e=E(),d=Math.round(32*(s-e));
+    O('msg').textContent=`기대 ${fmt(e,2)} → 결과 ${s} · 내 점수 ${d>=0?'+':''}${d}, 상대 ${-d>=0?'+':''}${-d}`;
+    a.value=+a.value+d;b.value=+b.value-d;up();});
+  a.oninput=b.oninput=up;up();
+};
+
+L.rhythm=function(el){
+  el.innerHTML=`<div class="row"><button class="btn alt" data-p="16">▶ 보통 박자 16/16</button><button class="btn" data-p="13">▶ 13/16 박자</button><button class="btn ghost" data-p="0">■ 멈춤</button></div>
+  <div class="steps">${Array.from({length:16},()=>'<i></i>').join('')}</div>
+  <p class="note">한 칸은 16분음표 하나입니다. 13/16은 마지막 세 칸이 비어서 다음 마디가 조금 일찍 시작합니다. 그 '조급함'이 절뚝거리는 느낌을 만듭니다.</p>`;
+  let ctx,timer,step=0,len=16;const cells=[...el.querySelectorAll('.steps i')];
+  const ACC={16:[0,4,8,12],13:[0,3,6,9,11]};
+  const hit=(t,acc)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=acc?'square':'triangle';o.frequency.setValueAtTime(acc?110:220,t);o.frequency.exponentialRampToValueAtTime(acc?55:180,t+0.08);
+    g.gain.setValueAtTime(acc?0.35:0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.12);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+0.13);};
+  const draw=()=>cells.forEach((c,i)=>{c.className=(i>=len?'off ':'')+(ACC[len].includes(i)?'acc ':'')+(i===step?'on':'');});
+  const stop=()=>{clearInterval(timer);timer=null;};
+  el.querySelectorAll('[data-p]').forEach(btn=>btn.onclick=()=>{stop();const p=+btn.dataset.p;if(!p){step=-1;draw();return;}
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();len=p;step=0;
+    timer=setInterval(()=>{hit(ctx.currentTime+0.01,ACC[len].includes(step));draw();step=(step+1)%len;},125);});
+  len=16;step=-1;draw();
+};
+
+L.gravity=function(el){
+  el.innerHTML=`<label>반지름 <input type="range" min="2" max="250" value="6" data-k="r"><span class="out" data-o="r"></span></label>
+  <label>1분에 도는 횟수 <input type="range" min="0.5" max="30" step="0.5" value="3" data-k="w"><span class="out" data-o="w"></span></label>
+  <div>바깥 벽에서 느끼는 힘 <span class="big" data-o="g"></span></div><p class="out" data-o="need"></p>
+  <p class="note">계산식: 원심 가속도 = (각속도)² × 반지름. 지구 중력 9.8 m/s²와 견줍니다.</p>`;
+  const r=el.querySelector('[data-k=r]'),w=el.querySelector('[data-k=w]'),O=k=>el.querySelector(`[data-o=${k}]`);
+  const up=()=>{const R=+r.value,W=+w.value*2*Math.PI/60,g=W*W*R/9.8;O('r').textContent=R+' m';O('w').textContent=w.value+' 바퀴';
+    O('g').textContent='지구 중력의 '+fmt(g,2)+'배';const need=60/(2*Math.PI)*Math.sqrt(9.8/R);
+    O('need').textContent=`반지름 ${R} m에서 지구와 같은 힘을 내려면 1분에 약 ${fmt(need,1)}바퀴 돌아야 합니다. 반지름이 클수록 천천히 돌아도 됩니다.`;};
+  r.oninput=w.oninput=up;up();
+};
+
+L.fps=function(el){
+  el.innerHTML=`<canvas width="640" height="240" aria-label="1초에 24, 60, 120장으로 움직이는 공"></canvas>
+  <div class="row"><button class="btn ghost" data-s="1">보통 속도</button><button class="btn ghost" data-s="2.5">빠르게</button></div>`;
+  const cv=el.querySelector('canvas'),c=cv.getContext('2d'),L3=[24,60,120];let sp=1,t0=performance.now();
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sp=+b.dataset.s;});
+  const loop=(now)=>{const t=(now-t0)/1000;c.fillStyle='#fff';c.fillRect(0,0,640,240);
+    L3.forEach((f,i)=>{const y=45+i*75,tq=Math.floor(t*f)/f,x=40+((tq*220*sp)%560);
+      c.strokeStyle='#C9C6BB';c.beginPath();c.moveTo(20,y);c.lineTo(620,y);c.stroke();
+      c.fillStyle=['#A33E5C','#2F55A4','#1E6E6E'][i];c.beginPath();c.arc(x,y,14,0,7);c.fill();
+      c.fillStyle='#23262E';c.font='15px sans-serif';c.fillText(`1초에 ${f}장`+(f===24?' (보통 영화)':f===120?' (제미니 맨)':''),20,y-22);});
+    requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
+};
+
+L.pi=function(el){
+  el.innerHTML=`<div class="row"><button class="btn alt">원주율 2,037자리 계산하기</button></div><div class="big" data-o="t"></div><p class="out" data-o="cmp"></p><div class="digits" hidden></div>
+  <p class="note">마친 공식(π = 16·arctan(1/5) − 4·arctan(1/239))을 큰 정수로 계산합니다. 1949년 에니악도 이 공식을 썼습니다.</p>`;
+  const O=k=>el.querySelector(`[data-o=${k}]`),dv=el.querySelector('.digits');
+  el.querySelector('button').onclick=()=>{
+    const N=2037,G=10n,S=10n**BigInt(N+G.toString().length+10);
+    const at=(x)=>{x=BigInt(x);let sum=0n,term=S/x,n=1n,sign=1n,x2=x*x;while(term){sum+=sign*(term/n);term/=x2;n+=2n;sign=-sign;}return sum;};
+    const t=performance.now();const p=16n*at(5)-4n*at(239);const ms=performance.now()-t;
+    const s=p.toString();const d='3.'+s.slice(1,N+1);
+    O('t').textContent=`${fmt(ms,1)}밀리초`;const r=70*3600*1000/Math.max(ms,0.01);
+    O('cmp').textContent=`에니악 약 70시간 ↔ 이 기기 ${fmt(ms/1000,4)}초 · 약 ${Math.round(r).toLocaleString('ko-KR')}배 빠릅니다.`;
+    dv.hidden=false;dv.textContent=d;};
+};
+
+L.radio=function(el){
+  const EV=[[1920,'세계 첫 정규 라디오 방송들이 시작된 무렵'],[1936,'정규 텔레비전 방송이 막 시작된 무렵'],[1969,'아폴로 11호 달 착륙 중계'],[1997,'영화 「콘택트」가 개봉한 해'],[2002,'한일 월드컵 중계'],[2026,'지금']];
+  el.innerHTML=`<label>지구에서 거리 <input type="range" min="0" max="110" value="29"><span class="out"></span></label>
+  <div>지금 그곳에 막 닿는 방송 <span class="big" data-o="y"></span></div><p class="out" data-o="ev"></p>
+  <p class="note">가장 가까운 별(프록시마 센타우리)은 약 4.2광년, 은하수의 지름은 약 10만 광년입니다. 지구에서 나간 전파는 멀리 갈수록 아주 약해져, 실제로 알아듣기는 매우 어렵습니다.</p>`;
+  const r=el.querySelector('input'),o=el.querySelector('.out'),Y=el.querySelector('[data-o=y]'),V=el.querySelector('[data-o=ev]');
+  const up=()=>{const d=+r.value,y=2026-d;o.textContent=d+' 광년';
+    if(y<1920){Y.textContent='아직 없음';V.textContent='1920년 무렵보다 오래된 정규 방송은 없으니, 이곳까지는 지구의 방송이 아직 닿지 않았습니다.';return;}
+    Y.textContent=y+'년 방송';let best=EV.reduce((a,e)=>Math.abs(e[0]-y)<Math.abs(a[0]-y)?e:a);V.textContent=`가까운 사건: ${best[0]}년, ${best[1]}.`;};
+  r.oninput=up;up();
+};
+
+document.querySelectorAll('[data-lab]').forEach(el=>{const f=L[el.dataset.lab];if(f)f(el);});
+})();
+</script></body></html>
