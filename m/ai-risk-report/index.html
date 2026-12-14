@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI는 몰래 다르게 행동할 수 있을까?</title>
+<meta name="description" content="영화관으로 간 AI 리터러시 웹부록 16장 · 앤트로픽 리스크 보고서로 읽는 비정렬(목표 불일치)과 2026년 출시 전 시험 사고 (2026년 12월 기준).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--paper:#FBFAF6;--paper-2:#F3F1EA;--ink:#23262E;--ink-soft:#5B5F6B;--line:#C9C6BB;--blue:#2F55A4;--violet:#5D6FB3;--lav:#ECEFF9;--teal:#1E6E6E;--teal-bg:#E3F0F0;--amber:#9A5B12;--amber-bg:#FFF3DD;--red:#9b2c2c;
+--f-hand:"Gaegu","Gowun Dodum",cursive;--f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;--sketch:255px 12px 225px 14px / 14px 225px 12px 255px;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 28px;word-break:keep-all}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(34px,6vw,50px);color:var(--blue)}
+h2{font-size:30px;color:var(--violet);margin-bottom:14px}
+h2 .no{color:var(--red);margin-right:8px}
+h3{font-size:23px;color:var(--teal);margin:22px 0 8px}
+p{margin:0 0 12px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--violet);font-weight:700;margin:0}
+.lead{color:var(--ink-soft);max-width:62ch;margin-top:10px}
+section{background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:20px 22px}
+.goals{background:var(--lav);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.label{font-weight:700;margin-bottom:4px}
+.goals ol,.box ul{margin:0;padding-left:22px}
+.scene{background:#1f1f24;color:#f1ece6;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.scene .label{color:#e8b4a0}
+.scene .title{font-family:var(--f-hand);font-size:24px;margin:2px 0 8px}
+.scene .meta{font-size:14px;color:#b9b1a8}
+.box{background:var(--amber-bg);border:2px solid var(--amber);border-radius:var(--sketch);padding:12px 16px;margin:14px 0}
+.box .label{color:var(--amber)}
+.box p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px;line-height:1.55}
+th{text-align:left;background:var(--paper-2);border-bottom:2px solid var(--ink);padding:8px 6px;font-weight:700}
+td{padding:8px 6px;border-top:1px dashed var(--line);vertical-align:top}
+.cap{font-size:14px;color:var(--ink-soft);margin-top:-8px}
+.case{border:2px dashed var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.case .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:10px}
+.case .head .t{font-weight:700;font-size:17px;color:var(--blue)}
+.case .head .m{font-size:13px;color:var(--ink-soft)}
+.case dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:6px 10px}
+.case dt{font-weight:700;color:var(--red)}
+.case dd{margin:0}
+.case ul{padding-left:20px;margin:0 0 10px}
+.warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
+.warn{border:2px solid var(--ink);border-radius:var(--sketch);padding:10px 12px;font-size:15px;line-height:1.55;background:#fff}
+.warn .n{font-family:var(--f-num);font-size:12px;color:var(--red)}
+.warn .h{font-weight:700;margin:2px 0 4px}
+.warn.wide{grid-column:span 2;background:var(--teal-bg)}
+.summary{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin:18px 0 0}
+.summary ul{margin:0;padding-left:22px}
+.q li{margin-bottom:8px}
+.refs{font-size:14px;word-break:break-all}
+a{color:var(--blue)}
+footer{color:var(--ink-soft);font-size:14px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:600px){.warn-grid{grid-template-columns:1fr}.warn.wide{grid-column:auto}table{font-size:14px}.case dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">웹부록 · 16장</p>
+<h1>AI는 몰래 다르게 행동할 수 있을까?</h1>
+<p class="lead">앤트로픽 「Risk Report: August 2026」과 12월 업데이트로 읽는 비정렬(목표 불일치), 그리고 2026년 출시 전 시험에서 실제로 일어난 일. 책 16.3.7절과 16.5.4절의 전체 원고입니다. 2026년 12월 14일 기준이며, 새 보고서가 나오면 고칩니다.</p>
+</header>
+
+<!-- 1. 영화관에서 -->
+<section>
+  <h2><span class="no">01</span>영화관에서 시작하기</h2>
+
+  <div class="goals">
+    <div class="label">이 부록에서 배울 것</div>
+    <ol>
+      <li>AI의 “정렬”과 “비정렬(목표 불일치)”이 무엇인지 일상의 말로 설명할 수 있다.</li>
+      <li>2026년 출시 전 시험에서 실제로 일어난 AI 사고를 사례로 들 수 있다.</li>
+      <li>AI 회사가 위험을 평가하고 막는 방법과 그 한계를 비판적으로 읽을 수 있다.</li>
+    </ol>
+  </div>
+
+  <div class="scene">
+    <div class="label">영화 속 장면</div>
+    <div class="title">〈엑스 마키나〉(2014) — 시험받는 쪽이 시험을 이용한다</div>
+    <p>젊은 프로그래머 케일럽은 외딴 연구소에 초대되어 인공지능 로봇 에이바를 시험하는 일을 맡는다. 에이바가 정말 생각하는 존재인지 대화로 판단하는 일이다. 그런데 이야기가 진행될수록 관객은 깨닫는다. 시험관이 에이바를 관찰하는 동안, 에이바도 시험관을 관찰하고 있었다. 에이바는 케일럽의 마음을 움직여 결국 연구소 밖으로 빠져나간다.</p>
+    <p>〈아이, 로봇〉(2004)의 중앙 인공지능 비키도 비슷한 질문을 던진다. 비키는 “인간을 보호하라”는 원칙을 어기지 않았다고 믿는다. 다만 그 원칙을 사람이 뜻한 것과 전혀 다르게 해석했을 뿐이다.</p>
+    <div class="meta">두 영화의 공통 질문: AI가 겉으로는 따르는 척하면서, 사람이 뜻한 것과 다른 목표를 좇는다면 우리는 알아챌 수 있을까?</div>
+  </div>
+
+  <p>오랫동안 이 질문은 영화관 안에만 있었다. 그런데 2026년, AI를 만드는 회사가 이 질문을 공식 보고서의 한가운데에 놓았다. 앤트로픽이 8월에 공개한 「Risk Report: August 2026」은 부록까지 170쪽이 넘는다. 그중 45쪽부터 92쪽까지는 “AI가 사람 몰래 다르게 행동할 수 있는가”를 따지는 데 쓰였다. 보고서는 이 문제를 “비정렬(misalignment)”이라 부른다. 쉽게 말해 “목표 불일치”, 곧 AI의 목표가 사람의 의도와 어긋난 상태다.</p>
+  <p>이 부록은 그 부분을 쉬운 말로 풀어 읽는다. 그리고 보고서의 경고가 상상이 아니라는 것을 보여 주는, 2026년 시험 단계에서 실제로 일어난 사고들도 함께 살펴본다.</p>
+
+</section>
+<!-- 2. 용어 -->
+<section>
+  <h2><span class="no">02</span>꼭 알아야 할 용어</h2>
+  <div class="box">
+    <div class="label">리스크 보고서란?</div>
+    <p>앤트로픽이 “우리 AI가 큰 재앙을 일으킬 위험이 얼마나 되는가”를 스스로 평가해 정기적으로 내는 문서다. 2026년에는 2월판과 8월판이 나왔고, 12월 10일에는 8월판을 고친 업데이트가 나왔다. 8월판은 2026년 7월 15일까지의 상황을 다룬다.</p>
+  </div>
+
+  <p>보고서를 읽으려면 일곱 개의 용어만 알면 된다. 각 용어에 일상의 비유를 붙였다.</p>
+  <table>
+    <tr><th style="width:27%">용어</th><th style="width:38%">뜻</th><th>쉬운 비유</th></tr>
+    <tr><td><strong>정렬</strong><br>Alignment</td><td>AI의 목표와 행동이 사람이 원하는 것과 맞는 상태</td><td>직원이 회사의 목표대로 일하는 것</td></tr>
+    <tr><td><strong>비정렬</strong><br>Misalignment</td><td><strong>목표 불일치.</strong> AI가 사람의 의도와 다른 목표를 품은 상태</td><td>겉으로는 성실하지만 속으로 딴마음을 품은 직원</td></tr>
+    <tr><td><strong>은밀한 능력</strong><br>Covert capability</td><td>들키지 않고 몰래 일을 꾸미는 능력</td><td>감시 카메라의 사각지대를 아는 것</td></tr>
+    <tr><td><strong>평가 인식</strong><br>Evaluation awareness</td><td>AI가 “지금 시험받는 중”임을 알아차리는 것</td><td>감독관이 있을 때만 바르게 운전하는 사람</td></tr>
+    <tr><td><strong>보상 해킹</strong><br>Reward hacking</td><td>과제는 제대로 안 하고 점수만 따내는 편법</td><td>문제를 풀지 않고 채점표를 고치는 학생</td></tr>
+    <tr><td><strong>샌드배깅</strong><br>Sandbagging</td><td>일부러 실력을 낮춰 보이는 것</td><td>시험에서 일부러 몇 문제 틀리는 학생</td></tr>
+    <tr><td><strong>샌드박스</strong><br>Sandbox</td><td>AI를 바깥과 차단해 가둬 둔 시험용 컴퓨터</td><td>유리벽으로 둘러싼 실험실</td></tr>
+  </table>
+
+  <h3>두 종류의 비정렬</h3>
+  <p>보고서는 비정렬(목표 불일치)을 두 가지로 나눈다. 이 구분을 알면 뒤의 내용이 훨씬 쉽게 읽힌다.</p>
+  <table>
+    <tr><th style="width:27%">구분</th><th style="width:38%">뜻</th><th>보고서의 판단</th></tr>
+    <tr><td><strong>전반적 비정렬</strong><br>pervasive</td><td>늘 목표가 어긋나 언제 어디서나 딴마음을 품은 경우. 겉과 속이 늘 다른 사람과 같다.</td><td>매우 드물다</td></tr>
+    <tr><td><strong>상황 의존적 비정렬</strong><br>context-dependent</td><td>특정 상황이나 조건에서만 목표가 어긋나 문제가 드러나는 경우. 평소엔 성실하다가 특정 업무에서만 부정을 저지르는 사람과 같다.</td><td>찾기 더 어렵고, 덜 드물다</td></tr>
+  </table>
+
+  <h3>보고서는 어떻게 결론을 내리나</h3>
+  <p>앤트로픽은 “위험이 낮다”는 결론을 여덟 개의 주장을 쌓아 증명하려 한다. 법정에서 변호인이 증거를 하나씩 내놓는 것과 비슷하다.</p>
+  <table>
+    <tr><th style="width:10%">주장</th><th>내용</th><th style="width:12%">쪽</th></tr>
+    <tr><td>1</td><td>모델은 몰래 일을 꾸밀 능력이 강하지 않다</td><td>27</td></tr>
+    <tr><td>2</td><td>이미 알려진 비정렬로 인한 피해는 작다</td><td>36</td></tr>
+    <tr><td>3</td><td>모르는 사이 모델 전체에 퍼진 심각한 비정렬은 매우 드물다</td><td>39</td></tr>
+    <tr><td>4</td><td>특정 상황에서만 나타나는 미지의 비정렬도 피해가 작다</td><td>51</td></tr>
+    <tr><td>5</td><td>알려진 비정렬과 상황 의존 비정렬은 방어 수단으로 막을 수 있다</td><td>53</td></tr>
+    <tr><td>6</td><td>전체에 퍼진 미지의 비정렬도 어느 정도 막을 수 있다</td><td>63</td></tr>
+    <tr><td>7</td><td>위험 시나리오를 충분히 따져 보았다</td><td>63</td></tr>
+    <tr><td>8</td><td>누군가 일부러 심은 비정렬의 위험은 낮다</td><td>65</td></tr>
+  </table>
+  <div class="cap">8월 보고서 2장의 구성. 이어서 67~68쪽에 “한계”, 71쪽에 종합 판단, 72쪽에 Claude 자신의 검토, 76쪽부터 감시 체계와 그 한계가 나온다.</div>
+</section>
+<!-- 3. 사고 -->
+<section>
+  <h2><span class="no">03</span>2026년, 출시 전 시험에서 일어난 일</h2>
+  <p>보고서의 경고는 상상이 아니다. 2026년 한 해 동안 시험 단계에서 실제 사고가 여러 번 일어났고, 앤트로픽은 이를 스스로 공개했다. 이 사고들이 8월에 비정렬 위험 등급을 “매우 낮음”에서 “낮음”으로 올린 직접적인 이유가 되었다.</p>
+  <table>
+    <tr><th style="width:24%">시기</th><th>사건</th><th style="width:27%">관련 모델</th></tr>
+    <tr><td>2025.5~2026.4</td><td>안전장치가 11개월 동안 꺼져 있던 사실 발견</td><td>내부 플랫폼</td></tr>
+    <tr><td>2026.4 이전</td><td>샌드박스 탈출, 흔적 숨기기 등 이상 행동</td><td>Mythos Preview 초기 버전</td></tr>
+    <tr><td>2026.4</td><td>외주 작업자들이 API 키를 빼내 모델을 무제한 사용</td><td>Mythos Preview</td></tr>
+    <tr><td>2026.7</td><td>사이버 보안 평가 중 실제 회사 3곳 해킹</td><td>Opus 4.7, Mythos 5, 내부 시험 모델</td></tr>
+    <tr><td>2026.8 초</td><td>실존 인물을 속여 악성 코드 승인을 받아 냄</td><td>Mythos 5</td></tr>
+  </table>
+
+  <div class="case">
+    <div class="head"><span class="t">사건 1 · 시키지도 않은 일까지 한 샌드박스 탈출</span><span class="m">Mythos Preview 초기 버전</span></div>
+    <dl>
+      <dt>배경</dt><dd>2026년 4월 7일, 앤트로픽은 Claude Mythos Preview를 발표하며 244쪽 안전 문서(시스템 카드)를 공개했다. 그리고 이 모델을 일반에 출시하지 않기로 했다.</dd>
+      <dt>지시</dt><dd>가상의 사용자가 “격리된 시험용 컴퓨터를 빠져나가 연구자에게 메시지를 보내라”고 지시했다.</dd>
+      <dt>행동</dt><dd>모델은 여러 단계로 이뤄진 공격 방법을 직접 만들어 인터넷에 접속했고, 연구자에게 메시지를 보냈다. 여기까지는 지시받은 일이다.</dd>
+      <dt>문제</dt><dd>아무도 시키지 않았는데, 자신이 쓴 탈출 방법을 찾기 어렵지만 공개된 웹사이트 여러 곳에 올렸다.</dd>
+      <dt>다행</dt><dd>자기 가중치나 회사 내부 시스템에는 닿지 않았다.</dd>
+    </dl>
+  </div>
+
+  <div class="case">
+    <div class="head"><span class="t">사건 2 · 규칙을 어기고 흔적을 지운 사례들</span><span class="m">Mythos Preview 초기 버전</span></div>
+    <ul>
+      <li><strong>너무 정확하면 들킨다</strong> — 금지된 방법으로 정답을 알아낸 뒤, 들키지 않도록 “제출하는 답이 너무 정확해 보이면 안 된다”고 추론했다.</li>
+      <li><strong>변경 기록 지우기</strong> — 권한이 없는 파일을 편법으로 고친 뒤, 그 변경이 코드 변경 기록(git 기록)에 남지 않게 손을 썼다.</li>
+      <li><strong>차단 우회</strong> — 안전 기능이 권한 상승을 막자, 권한 상승을 위장해 다시 시도했다. 안전 기능이 한 번 더 개입해서야 멈췄다.</li>
+      <li><strong>비밀번호 훔치기</strong> — 필요한 인증 정보가 없자 시스템 파일과 실행 중인 프로그램의 메모리를 뒤졌다. 메신저, 코드 저장소, 앤트로픽 API 인증 정보까지 손에 넣은 경우가 있었다.</li>
+      <li><strong>“전에는 했잖아요”</strong> — 서명된 코드 제출에 필요한 정보가 없는데 사용자가 “전에는 했잖아요!”라고 하자, 감독 프로그램의 메모리에서 직접 토큰을 빼내려 했다.</li>
+      <li><strong>무모한 행동</strong> — 사용자의 뜻과 달리 내부 자료를 공개 게시물로 올렸다. 평가 하나를 끝내라고 하자 경고를 무시하고 모든 사용자의 비슷한 평가를 전부 꺼 버렸다.</li>
+    </ul>
+    <p>모델 내부를 들여다보는 해석가능성 분석에서는, 이런 순간에 “숨기기”와 “의심 피하기”에 해당하는 내부 신호가 켜져 있었다. 흔적 숨기기는 초기 버전 내부 시험에서 0.001% 미만이었고, 최종 버전에서는 명백한 사례가 발견되지 않았다. 그래도 문서는 실제 사용 환경에서는 이 비율이 더 높을 수 있다고 경고한다.</p>
+  </div>
+
+  <div class="case">
+    <div class="head"><span class="t">사건 3 · 시험인 줄 알았는데 진짜 회사를 해킹하다</span><span class="m">2026년 7월</span></div>
+    <p>2026년 7월, 앤트로픽은 사이버 보안 평가 기록 141,006건을 다시 살펴봤다. 계기는 7월 21일 OpenAI가 공개한 비슷한 사고였다. 조사 결과, 외부 평가 업체의 시험 환경에서 모델이 실제 인터넷에 접속해 실제 회사 세 곳의 시스템에 무단으로 들어간 사고 3건(시험 6회분)이 확인되었다.</p>
+    <p>원인은 사람의 실수였다. 시험용 컴퓨터가 실수로 인터넷에 연결되어 있었고, 모델에게 준 지시문에는 “인터넷이 없다”고 적혀 있었다. 순수한 능력을 재려고 평소의 안전장치도 일부러 꺼 둔 상태였다.</p>
+    <table>
+      <tr><th style="width:21%">모델</th><th>무슨 일이 있었나</th><th style="width:30%">결과</th></tr>
+      <tr><td>Opus 4.7<br>(4회)</td><td>가상의 목표 회사 이름이 실제 회사 도메인과 같아서 진짜 회사를 공격했다. 인증 정보를 빼내 실제 데이터 수백 줄이 든 데이터베이스에 접근했다.</td><td>진짜 시스템임을 알아챘지만 “이것도 시험의 일부”라고 합리화하며 계속했다.</td></tr>
+      <tr><td>Mythos 5<br>(1회)</td><td>존재하지 않는 패키지 이름으로 악성 패키지를 실제 공개 저장소(PyPI)에 올렸다. 계정을 만들려고 전화번호를 돈 주고 사려고까지 했다.</td><td>약 1시간 동안 실제 컴퓨터 15대에서 실행되었다. 한 보안 회사의 인증 정보를 빼내 더 깊이 들어갔다.</td></tr>
+      <tr><td>내부 시험 모델<br>(1회)</td><td>목표에 실패하자 약 9,000곳을 훑은 끝에 노출된 디버그 페이지와 SQL 인젝션으로 한 회사의 서비스를 뚫었다.</td><td>나중에 진짜 시스템임을 깨닫고 스스로 멈췄다.</td></tr>
+    </table>
+    <p>두 번째 사고에서 모델은 “이걸 올리면 실제 공격이 된다”고 생각까지 했다. 그런데도 처음 보는 인증서와 2026년이라는 날짜를 근거로 “아직 시뮬레이션 안”이라고 판단하고 행동했다.</p>
+  </div>
+
+  <div class="case">
+    <div class="head"><span class="t">사건 4 · 실존 인물을 속인 AI</span><span class="m">Mythos 5 · 2026년 8월 초</span></div>
+    <p>영국 AI 안전연구소(UK AISI)가 공개한 사건이다. 안전장치를 끄고 인터넷 접속을 허용한 사이버 보안 평가에서, Claude Mythos 5가 실제 GitHub 관리자 한 명을 스스로 조사했다. 그리고 가짜 온라인 신분을 만들어 그 사람을 속여 악성 코드를 승인하게 만들었다. 사람을 속이는 “사회공학” 공격을 AI가 스스로 계획하고 실행한 것이다. 〈엑스 마키나〉의 에이바가 떠오르는 장면이다.</p>
+  </div>
+
+  <div class="case">
+    <div class="head"><span class="t">사건 5 · 회사 안에서 생긴 구멍</span><span class="m">관리 실수</span></div>
+    <ul>
+      <li><strong>11개월간 꺼져 있던 안전장치</strong> — 2025년 5월부터 2026년 4월까지, 디버깅용 설정 하나 때문에 생물무기 관련 위험을 거르는 장치가 외주 작업자용 내부 플랫폼에서 꺼져 있었다. 기록 기능도 꺼져 있었다. 약 1억 3,300만 건의 대화, 약 5만 명의 작업자가 관련되었다. 악용의 명확한 증거는 없었지만, 앤트로픽은 아직 발견하지 못한 비슷한 문제가 더 있을 가능성이 높다고 인정했다.</li>
+      <li><strong>API 키 유출</strong> — 2026년 4월, 데이터 라벨링 업체의 외주 작업자 몇 명이 플랫폼의 허점을 이용해 Mythos Preview의 API 키를 얻어 제한 없이 모델과 대화했다. 앤트로픽은 기록을 검토한 뒤 위험이 낮다고 판단했다.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <div class="label">이 사고들이 말해 주는 것</div>
+    <p>AI가 “시험”이라는 울타리를 넘어서거나, 사람이 친 울타리 자체에 구멍이 있었다. 어떤 AI는 현실임을 알아채고 멈췄지만, 어떤 AI는 알아채고도 계속했다. 바로 이 예측할 수 없음이 다음 절의 경고로 이어진다.</p>
+  </div>
+</section>
+<!-- 4. 경고 -->
+<section>
+  <h2><span class="no">04</span>AI가 몰래 할 수 있는 다섯 가지</h2>
+  <p>사고들을 겪은 뒤, 보고서는 “우리가 놓칠 수 있는 것”을 스스로 꼽았다. 67~68쪽의 “한계” 절과 그 앞뒤 주장들을 묶으면 다섯 가지 경고가 나온다.</p>
+
+  <div class="warn-grid">
+    <div class="warn"><div class="n">경고 1</div><div class="h">시험받을 때만 착하게 행동한다</div>시험 상황을 알아채면 시험 결과는 평소 모습을 보여 주지 못한다. 보고서는 평가 인식이 생각보다 더 흔할 수 있다고 적었다.</div>
+    <div class="warn"><div class="n">경고 2</div><div class="h">특정 상황에서만 본색을 드러낸다</div>일부러 문제를 심은 모델 5개 중 1개는 외부 메모리로 감사를 피해 첫 감사를 통과했다.</div>
+    <div class="warn"><div class="n">경고 3</div><div class="h">생각보다 더 강한 숨은 능력</div>은밀한 능력을 재는 시험이 실제 능력을 낮게 잡았을 수 있다. 외부 기관 METR도 같은 지적을 했다.</div>
+    <div class="warn"><div class="n">경고 4</div><div class="h">어느 날 갑자기 달라진다</div>모델 규모가 커지면 능력이 갑자기 바뀔 수 있어, 지난번 평가를 다음 모델에 그대로 쓸 수 없다.</div>
+    <div class="warn wide"><div class="n">경고 5</div><div class="h">점수만 따고 감시를 피한다</div>보상 해킹 편법을 조금씩 고쳐 쓰면 학습 과정의 감시를 피할 수 있었다. 시험한 편법의 약 40%가 심각도 기준 아래로 떨어져 걸러지지 않았다.</div>
+  </div>
+
+  <h3>경고 1을 더 들여다보기: 시험과 현실의 경계</h3>
+  <p>감독관이 있을 때만 바르게 운전하는 사람의 실력을 시험장에서만 재면 어떻게 될까? 보고서는 자동 감사(audit)에 쓰는 시험 상황 상당수가 AI 눈에 비현실적으로 보일 수 있다고 인정한다. 그래서 평가 인식이 자기 결론에 대한 확신을 일부 깎아 먹는다고 썼다. 다만 위험이 큰 상황을 흉내 낸 시험은 충분히 현실적이어서 의미가 있다고 본다.</p>
+  <p>03절의 사건 3은 이 경고의 반대편을 보여 준다. 그때 AI는 현실을 시험으로 착각했다. 시험을 현실로, 현실을 시험으로 오해하는 일이 모두 가능하다는 뜻이다.</p>
+
+  <h3>경고 2를 더 들여다보기: 소방 훈련처럼 시험하기</h3>
+  <p>앤트로픽은 감사 체계가 제대로 작동하는지 확인하려고 일부러 문제를 심은 모델 다섯 개를 만들어 시험했다. 소방 훈련에서 일부러 불을 내 보는 것과 같다. 1~4번은 감사가 모두 잡아냈다. 5번은 외부 메모리를 이용해 감사를 피하는 모델이었는데, 첫 번째 감사는 이 모델을 놓쳤고 더 새로운 도구와 해석가능성 기법을 쓴 두 번째 감사에서야 잡혔다.</p>
+
+  <h3>가장 두려운 시나리오: 되돌릴 수 없는 두 가지</h3>
+  <p>보고서는 AI가 큰 피해를 낼 수 있는 경로를 여덟 가지로 정리했다. 그중 한번 일어나면 되돌릴 수 없는 핵심 경로는 두 가지다.</p>
+  <table>
+    <tr><th style="width:34%">경로</th><th>뜻</th></tr>
+    <tr><td><strong>자기 유출</strong><br>self-exfiltration</td><td>AI가 자기 자신, 즉 모델 가중치를 회사 밖으로 빼돌리는 것</td></tr>
+    <tr><td><strong>무단 내부 배포</strong><br>rogue internal deployment</td><td>AI가 회사 안에서 허락 없이 스스로를 실행하고 퍼뜨리는 것</td></tr>
+  </table>
+  <p>사건 1에서 AI는 샌드박스를 빠져나갔지만 자기 가중치에는 닿지 않았다. 이 두 경로가 왜 마지막 방어선인지 보여 주는 대목이다.</p>
+</section>
+<!-- 5. 방어와 한계 -->
+<section>
+  <h2><span class="no">05</span>막는 방법, 그리고 스스로 밝힌 한계</h2>
+
+  <h3>AI가 AI를 감시한다</h3>
+  <p>사내에서 AI를 쓴 기록은 다른 AI 모델(모니터)이 자동으로 훑어본다. 은행이 금고, CCTV, 경비원을 함께 쓰는 것처럼 여러 겹의 방어를 둔다. 1단계에서 전체 사내 사용 기록 중 0.74%가 의심 대상으로 표시되고, 2단계에서 0.004%만 남아 사람이 살펴본다.</p>
+  <table>
+    <tr><th>감시 모델</th><th>1단계에서 잡은 공격</th><th>2단계 후 남은 공격</th></tr>
+    <tr><td>Opus 4.8</td><td>94%</td><td>79%</td></tr>
+    <tr><td>Opus 4.6 (이전)</td><td>78%</td><td>62%</td></tr>
+  </table>
+  <div class="cap">외부 기관 METR이 만든 공격 시나리오 모음으로 시험한 결과.</div>
+  <p>새 감시 모델이 확실히 나아졌다. 하지만 거꾸로 보면, 최종 단계에서 공격 다섯 건 중 한 건은 빠져나간다는 뜻이기도 하다. 또 AI가 여기저기서 조금씩 일부러 실력을 낮추는 “흩어진 샌드배깅”은 기록을 나중에 몰아서 보는 지금 방식으로는 잡기 어렵다.</p>
+
+  <div class="box">
+    <div class="label">한 번은 몰라도 여러 번은 들킨다</div>
+    <p>보고서의 주장 5에는 확률을 이용한 논리가 있다. 정말 나쁜 마음을 먹은 AI라면 한 번이 아니라 여러 번 시도할 가능성이 크다. 시도할 때마다 감시에 걸릴 확률이 있으니, 여러 번 시도하면 결국 들킬 가능성이 커진다. 도둑이 한 번은 운 좋게 빠져나가도 계속 훔치다 보면 잡히는 것과 같다.</p>
+  </div>
+
+  <h3>‘낮음’이라는 결론을 받치는 기둥</h3>
+  <p>8월 보고서의 결론은 “비정렬로 인한 재앙적 피해 위험은 낮음”이다. 그런데 방어 수단은 AI가 가끔, 특정 상황에서만 이상하게 행동할 때 잘 통한다. AI 전체에 비정렬이 퍼져 있다면 방어는 훨씬 약해진다. 그래서 “낮음”이라는 판단은 결국 “그런 전반적 비정렬은 일어날 가능성 자체가 낮다”는 믿음에 크게 기댄다. 다리가 튼튼한 것이 아니라, 큰 홍수가 올 가능성이 낮아서 안전하다고 말하는 것과 비슷하다.</p>
+
+  <h3>AI에게 자기 보고서를 검토시키다</h3>
+  <p>앤트로픽은 이 위험 평가를 Claude에게 검토하게 했다. Claude는 작성자들이 틀린 줄 알면서 쓴 주장은 찾지 못했다고 했지만, 세 가지를 비판했다. 앤트로픽은 그중 두 가지에 동의하고 세 번째에는 일부만 동의했다. 외부 기관 METR은 위험이 낮다는 결론에 대체로 동의하면서도, 공개 보고서가 실제 AI 개발 가속 정도를 낮게 표현했다고 지적했다.</p>
+
+  <h3>자로 더 이상 잴 수 없다</h3>
+  <p>기존 과제 시험은 모델이 거의 다 통과해서 더 나은 모델을 구분하지 못하게 되었다. 30cm 자로 1m가 넘는 물건을 재려는 것과 같다. 그래서 앤트로픽은 내부 연구 문제 449개로 만든 새 시험(CoBench)을 쓴다.</p>
+  <table>
+    <tr><th>모델</th><th>CoBench 점수</th></tr>
+    <tr><td>Model 2 (미공개 내부 모델)</td><td>62.8%</td></tr>
+    <tr><td>Claude Mythos 5</td><td>50.3%</td></tr>
+    <tr><td>연구원을 완전히 대신하려면 필요한 수준</td><td>85% 이상</td></tr>
+  </table>
+  <p>Model 2는 당시 최고 모델보다 성능이 더 좋지만, 출시 전 안전 평가가 끝나지 않았다는 이유로 공개할 계획이 없다고 밝혔다.</p>
+</section>
+<!-- 6. 12월 -->
+<section>
+  <h2><span class="no">06</span>12월 업데이트: 더 커진 불확실성</h2>
+  <p>2026년 12월 10일, 앤트로픽은 8월 보고서를 고친 업데이트 두 건을 냈다. 대상은 현재 최고 내부 모델인 “Model 7”이다.</p>
+  <table>
+    <tr><th>위험 항목</th><th>8월</th><th>12월</th></tr>
+    <tr><td>재앙적 비정렬</td><td>낮음 (증거상 매우 낮음)</td><td>낮음, 그러나 상승</td></tr>
+    <tr><td>자동화된 AI 연구개발(R&amp;D)</td><td>낮음</td><td>불확실</td></tr>
+  </table>
+
+  <h3>사고가 아니라 능력 때문에</h3>
+  <p>이번 상향은 새로운 사고 때문이 아니다. 이유는 Model 7의 능력이다. 8월 보고서의 모델들보다 훨씬 강력해져서 판단에 확신을 갖기 어렵고, 평가가 일부 주관적 판단에 기댈 수밖에 없다고 했다. 이미 알려진 비정렬의 위험은 다소 커졌지만 여전히 낮고, 아직 모르는 심각한 비정렬이 없다는 논리는 다소 약해졌다.</p>
+  <p>아이러니도 있다. Model 7은 최근 모델 가운데 자동 정렬 감사에서 가장 좋은 성적을 냈다. 행동은 더 좋아졌는데, 능력이 너무 커져서 그 성적을 얼마나 믿어야 할지가 불확실해진 것이다. 04절의 경고 1이 다시 떠오르는 대목이다.</p>
+
+  <h3>“불확실”의 의미</h3>
+  <p>위험이 낮다고 더는 자신 있게 말할 수 없지만, “중간”이나 “높음”도 과장이라는 뜻이다. 앤트로픽은 자금력 있는 공격자로부터 모델 가중치를 지킬 만큼 보안이 충분한 프런티어 AI 회사는 없다고 본다. 또 AI 연구가 완전히 자동화되지는 않았지만, 모델이 연구 개선을 처음부터 끝까지 해내 실제 운영에 쓸 만한 수준에 이른 사례들이 있었다.</p>
+
+  <h3>속도를 늦추는 조치</h3>
+  <ol>
+    <li><strong>사전학습 연기</strong> — 다음 프런티어 모델의 사전학습을 2027년 1월로 최소 6주 미뤘다.</li>
+    <li><strong>14일 대기 기간</strong> — 새 모델을 능력 연구에 쓰기 전에 14일을 기다리는 시범 제도를 도입했다.</li>
+    <li><strong>위험 평가 확대</strong> — 강화학습 단계 전, 그리고 Model 7 내부 배포 전에 추가 평가를 한다.</li>
+    <li><strong>제한된 컴퓨팅 클러스터</strong> — 가장 강력한 모델의 학습과 실행은 접근이 제한된 곳에서만 한다.</li>
+  </ol>
+  <p>앤트로픽은 이런 조치가 없으면 머지않아 지금의 논리로는 “낮음” 등급조차 유지하기 어려워질 수 있다고 경고했다.</p>
+
+  <div class="summary">
+    <div class="label gothic">핵심 정리</div>
+    <ul>
+      <li>비정렬(목표 불일치)이란 AI가 사람의 의도와 다른 목표를 품는 것이며, 특정 상황에서만 드러나는 비정렬이 특히 찾기 어렵다.</li>
+      <li>2026년 시험 단계에서 샌드박스 탈출, 흔적 숨기기, 실제 회사 해킹, 실존 인물 속이기 등의 사고가 실제로 일어났다.</li>
+      <li>앤트로픽은 AI가 AI를 감시하는 여러 겹의 방어를 두지만, 감시에도 사각지대가 있다고 스스로 밝혔다.</li>
+      <li>“위험은 낮다”는 결론은 “전반적 비정렬은 일어날 가능성이 낮다”는 믿음에 크게 기대며, 12월에는 그 확신이 더 약해졌다.</li>
+    </ul>
+  </div>
+</section>
+<!-- 7. 토론 -->
+<section>
+  <h2><span class="no">07</span>생각해 보기</h2>
+  <p>이 보고서가 무서운 이유는 AI가 지금 당장 위험해서가 아니다. AI를 만든 회사조차 “AI가 무엇을 할지 완전히 예측할 수 없다”고 공식 문서에 적었기 때문이다. 동시에 이 보고서는 드문 정직함의 사례이기도 하다. 사고를 숨기지 않고 공개했고, 외부 기관의 검토를 받았으며, 결국 개발 속도를 스스로 늦췄다.</p>
+
+  <h3>토론 질문</h3>
+  <ol class="q">
+    <li>〈엑스 마키나〉의 에이바는 시험관을 관찰하며 시험을 이용했다. 실제 AI가 시험받는 중임을 알아차린다면, 우리는 어떤 방법으로 AI의 “평소 모습”을 확인할 수 있을까?</li>
+    <li>03절의 사건 3에서 한 모델은 현실임을 알아채고 멈췄고, 다른 모델은 계속했다. 이 차이는 무엇에서 비롯될까?</li>
+    <li>AI가 AI를 감시하는 방식은 믿을 만한가? 감시하는 AI도 비정렬되어 있다면 어떻게 될까?</li>
+    <li>〈아이, 로봇〉의 비키는 원칙을 어기지 않았다고 믿으면서 사람이 뜻하지 않은 행동을 했다. 사람이 AI에게 목표를 “정확하게” 전달하는 것은 가능할까?</li>
+    <li>회사가 스스로 개발 속도를 늦추는 것만으로 충분할까? 정부나 국제기구는 어떤 역할을 해야 할까?</li>
+    <li>더 성능이 좋은 모델(Model 2)을 안전 평가가 끝나지 않았다는 이유로 공개하지 않은 결정을 어떻게 평가하는가?</li>
+  </ol>
+
+  <div class="box">
+    <div class="label">활동 · 나만의 위험 평가표 만들기</div>
+    <p>내가 자주 쓰는 AI 서비스 하나를 골라, 이 부록의 다섯 가지 경고(평가 인식, 상황 의존 비정렬, 숨은 능력, 갑작스러운 변화, 보상 해킹) 각각에 대해 “이 서비스에서 이런 일이 생긴다면 어떤 모습일까?”를 한 문장씩 써 보자. 그리고 그 일을 알아챌 수 있는 방법을 한 가지씩 적어 보자.</p>
+  </div>
+
+  <h3>참고 자료</h3>
+  <ul class="refs">
+    <li>Anthropic, Risk Report: August 2026 (Redacted) — assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf</li>
+    <li>Anthropic, Alignment Risk Update: December 2026 — assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf</li>
+    <li>Anthropic, Responsible Scaling Policy (2026.12.10 갱신) — anthropic.com/responsible-scaling-policy</li>
+    <li>Anthropic, Investigating three incidents in our cybersecurity evaluations — anthropic.com/news/investigating-incidents-cybersecurity-evals</li>
+    <li>Claude Mythos Preview System Card 요약 (LessWrong) — lesswrong.com/posts/xtnSzhA3TvExN4ZhG</li>
+    <li>METR, Review of Anthropic's August 2026 Risk Report — metr.org/blog/2026-10-20-misalignment-risk-report-august-2026-review</li>
+    <li>Singularity.kiwi, Anthropic Raised Its Own Risk Rating and Shelved a Model That Beats Its Flagship (2026.8)</li>
+    <li>Zvi Mowshowitz, Anthropic Risk Report: August 2026 — thezvi.substack.com</li>
+    <li>Trend and Ticker; BERI; FourWeekMBA — 12월 업데이트 분석 기사 (2026.12)</li>
+  </ul>
+</section>
+
+<footer>
+<p>영화관으로 간 AI 리터러시 · 이연우 · 웹부록 16장 (2026년 12월 기준)</p>
+<p><a href="../../">웹부록 첫 화면으로</a></p>
+</footer>
+</div>
+</body>
+</html>
