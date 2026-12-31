@@ -924,5 +924,123 @@
     "rsi"
    ]
   }
+ ],
+ "photos": [
+  {
+   "id": "p12-1",
+   "no": "사진 12-1",
+   "title": "보스턴 다이내믹스의 스팟과 한국의 네 발 로봇",
+   "links": [
+    {
+     "label": "보스턴 다이내믹스 스팟 제품 페이지",
+     "url": "https://bostondynamics.com/products/spot/"
+    },
+    {
+     "label": "세계일보: 라이보2, 상주 마라톤 4시간 19분대 완주 (2024-11)",
+     "url": "https://www.segye.com/newsView/20241117510218"
+    }
+   ]
+  },
+  {
+   "id": "p12-2",
+   "no": "사진 12-2",
+   "title": "피규어 AI의 휴머노이드 Figure 03",
+   "links": [
+    {
+     "label": "피규어 AI: Introducing Figure 03 (영상 포함, 2025-10)",
+     "url": "https://www.figure.ai/news/introducing-figure-03"
+    },
+    {
+     "label": "피규어 AI: 헬릭스 02 식기세척기 영상 (2026-01)",
+     "url": "https://www.figure.ai/news/helix-02"
+    }
+   ]
+  },
+  {
+   "id": "p12-3",
+   "no": "사진 12-3",
+   "title": "보스턴 다이내믹스의 양산형 전동식 아틀라스 (CES 2026)",
+   "links": [
+    {
+     "label": "보스턴 다이내믹스: 새 아틀라스 공개 (2026-01-05)",
+     "url": "https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/"
+    },
+    {
+     "label": "보스턴 다이내믹스 공식 영상 모음",
+     "url": "https://bostondynamics.com/videos/"
+    }
+   ]
+  },
+  {
+   "id": "p12-4",
+   "no": "사진 12-4",
+   "title": "제미나이 로보틱스와 양팔 로봇 ALOHA 2",
+   "links": [
+    {
+     "label": "구글 딥마인드: Gemini Robotics 발표 (종이접기 영상, 2025-03)",
+     "url": "https://deepmind.google/discover/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+    }
+   ]
+  },
+  {
+   "id": "p12-5",
+   "no": "사진 12-5",
+   "title": "테슬라의 휴머노이드 옵티머스",
+   "links": [
+    {
+     "label": "테슬라 AI·로보틱스 페이지",
+     "url": "https://www.tesla.com/AI"
+    },
+    {
+     "label": "유튜브에서 테슬라 공식 옵티머스 영상 찾기",
+     "url": "https://www.youtube.com/results?search_query=Tesla+Optimus+official"
+    }
+   ]
+  },
+  {
+   "id": "p12-6",
+   "no": "사진 12-6",
+   "title": "엔비디아 무대의 휴머노이드들 (CES 2026)",
+   "links": [
+    {
+     "label": "엔비디아 뉴스룸: 새 피지컬 AI 모델과 파트너 로봇 공개 (CES 2026)",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots"
+    },
+    {
+     "label": "엔비디아: CES 2025 젠슨 황 기조연설",
+     "url": "https://blogs.nvidia.com/blog/ces-2025-jensen-huang/"
+    }
+   ]
+  },
+  {
+   "id": "p12-7",
+   "no": "사진 12-7",
+   "title": "중국 유니트리의 휴머노이드 G1",
+   "links": [
+    {
+     "label": "유니트리 G1 제품 페이지 (키 132cm, 약 35kg)",
+     "url": "https://www.unitree.com/g1"
+    },
+    {
+     "label": "유튜브에서 유니트리 공식 G1 영상 찾기",
+     "url": "https://www.youtube.com/results?search_query=Unitree+G1+official"
+    }
+   ]
+  },
+  {
+   "id": "p12-ponte",
+   "no": "12장 숨은 이야기",
+   "title": "요하네스버그 폰테 시티 (「채피」 촬영지)",
+   "links": [
+    {
+     "label": "위키미디어 공용: 폰테 시티 안뜰 사진",
+     "url": "https://commons.wikimedia.org/wiki/File:Ponte_City_apartments_inner_courtyard.jpg"
+    },
+    {
+     "label": "위키미디어 공용: 폰테 시티 바깥 모습",
+     "url": "https://commons.wikimedia.org/wiki/File:Ponte_City_Apartments_Johannesburg.jpg"
+    }
+   ]
+  }
  ]
 }
