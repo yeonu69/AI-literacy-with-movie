@@ -10,4 +10,6 @@
 - `m/ai-industry/`: 통합본 12장 웹부록 「숫자로 보는 AI 산업」입니다. 금방 바뀌는 숫자를 모아 해마다 고칩니다.
 - `m/ai-risk-report/`: 통합본 16장 웹부록 「AI는 몰래 다르게 행동할 수 있을까?」입니다. 앤트로픽 리스크 보고서의 비정렬(목표 불일치) 부분과 2026년 시험 사고를 쉽게 풀었습니다.
 
+- `news/`: 16장과 함께 보는 「AI 뉴스·사건 모음」입니다. `news/items.json`에 소식을 더하고 `python3 news/build.py`를 실행하면 페이지가 새로 만들어집니다. 방법은 `news/README.md`에 있습니다.
+
 첫 화면: https://yeonu69.github.io/AI-literacy-with-movie/
