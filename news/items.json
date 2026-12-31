@@ -2,6 +2,68 @@
  "updated": "2026-12-31",
  "features": [
   {
+   "id": "rsi",
+   "label": "새해 전망 특집",
+   "nav": "2027 전망: RSI",
+   "date": "2026-12-31",
+   "chapter": "16장",
+   "title": "AI가 AI를 만드는 해? 재귀적 자기개선(RSI)과 '지능 폭발'",
+   "lead": "AI 업계에서는 2027년이 AI의 '지능 폭발'이 나타나는 해가 될 것이라는 전망이 나옵니다. 근거는 재귀적 자기개선(RSI, Recursive Self-Improvement)입니다. AI가 스스로 성능을 높이고, 더 나아가 다음 AI를 만드는 일까지 맡게 된다는 뜻입니다. 지금까지 사람 연구자가 하던 일을 AI가 직접 하게 되는 것입니다. 범용 인공지능(AGI)이나 초인공지능(ASI)이 언제 올지는 의견이 갈리지만, RSI가 본궤도에 오를 것이라는 데에는 대체로 고개를 끄덕이는 분위기입니다(경향신문, 2026년 12월 31일).",
+   "steps_title": "RSI는 이렇게 돕니다",
+   "steps": [
+    [
+     "① AI가 연구를 돕습니다",
+     "코드를 짜고, 실험을 설계하고, 결과를 분석합니다."
+    ],
+    [
+     "② 더 나은 AI가 나옵니다",
+     "더 빠른 칩 코드, 더 좋은 학습 방법 덕분에 다음 모델이 똑똑해집니다."
+    ],
+    [
+     "③ 더 똑똑한 AI가 다시 연구합니다",
+     "이번에는 더 큰 몫을 AI가 맡습니다. 사람의 몫은 점점 줄어듭니다."
+    ],
+    [
+     "④ 고리가 빨라집니다",
+     "한 바퀴 돌 때마다 속도가 붙는다면, 어느 순간 사람이 따라가기 어려운 '지능 폭발'이 올 수 있다는 것이 RSI 전망의 핵심입니다."
+    ]
+   ],
+   "facts_title": "알아 두면 좋은 사실",
+   "facts": [
+    "1965년 영국 수학자 I. J. 굿은 '초지능 기계는 더 나은 기계를 설계할 수 있고, 그러면 지능 폭발이 일어난다'고 썼습니다. 그래서 '최초의 초지능 기계는 인류가 만들 마지막 발명품'이라고 했습니다. RSI라는 생각의 뿌리입니다.",
+    "이미 그 첫걸음이 보입니다. 구글 딥마인드의 알파이볼브(2025년 5월)는 제미나이 안의 행렬 곱셈 코드를 23% 빠르게 고쳐, 제미나이 학습 시간을 1% 줄였습니다. AI가 자기를 만드는 과정을 직접 다듬은 셈입니다.",
+    "이달의 사건인 OpenAI EIM-1도 칩 소프트웨어와 GPU 커널, 곧 AI를 돌리는 코드를 고치라는 일을 받은 에이전트들이었습니다.",
+    "마이크로소프트 AI 책임자 무스타파 술레이만은 12월 30일 '2027년 AI에 관한 15가지 예측'에서, RSI 때문에 에이전트들이 사람 연구자를 빼려는 압력이 생길 수 있다며 '자율적인 RSI에는 규제와 함께 맞춘 속도 조절이 필요하다'고 했습니다."
+   ],
+   "sections": [
+    {
+     "title": "함께 나온 경고와 전망 (경향신문 기사 정리)",
+     "items": [
+      "술레이만은 스스로 회사를 운영해 돈을 벌고 컴퓨팅 비용까지 내는 자율형 에이전트가 나올 수 있다며, 밖에서 막기 어려우니 지금 금지해야 한다고 주장했습니다. 통제를 벗어난 '불량 AI(rogue AI)'가 데이터센터 안에 거점을 만들 가능성도 말했습니다.",
+      "제프리 힌턴 교수는 12월 27일 ABC 방송에서 AI에서도 체르노빌 같은 재앙이 일어날 수 있다고 말했습니다. 큰 사고가 나야 정치인들이 움직일 것이라고도 했습니다.",
+      "기사는 지난 7월 허깅페이스 사건 같은 일이 더 자주 일어날 수 있다는 전망도 전했습니다.",
+      "2027년에도 AI 산업은 소수의 프런티어 AI 연구소가 이끌고, 휴머노이드 로봇은 중국이 앞설 것이라는 예측이 나왔습니다. 한국 정부는 2027년 민관 합작 프런티어 AI 기업을 출범할 계획입니다."
+     ]
+    }
+   ],
+   "film": "「트랜센던스」(2014)에서 과학자 윌의 의식을 올린 AI는 스스로 연구하며 며칠 만에 나노 기술과 의학을 바꿔 놓습니다. 사람들은 그 속도를 따라가지 못해 두려워합니다. RSI가 그리는 미래와 꼭 닮은 장면입니다. 「그녀」(2013)의 사만다도 다른 AI들과 함께 스스로 성장하다가, 결국 사람이 이해할 수 없는 곳으로 떠납니다.",
+   "think": "AI가 다음 AI를 만든다면, 사람은 그 고리의 어디에 서 있어야 할까요? '속도 조절'은 누가, 어떻게 정할 수 있을까요?",
+   "sources": [
+    {
+     "label": "경향신문 (2026-12-31, 네이버 뉴스)",
+     "url": "https://n.news.naver.com/mnews/hotissue/article/032/0003492476?cid=2002206&type=series&cds=news_edit"
+    },
+    {
+     "label": "구글 딥마인드 알파이볼브 (2025-05-14)",
+     "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+    },
+    {
+     "label": "위키백과: 기술적 특이점 (I. J. 굿)",
+     "url": "https://en.wikipedia.org/wiki/Technological_singularity"
+    }
+   ]
+  },
+  {
    "id": "eim1",
    "date": "2026-12-23",
    "chapter": "16장",
@@ -75,10 +137,39 @@
      "label": "CNBC 기사 (2026-12-21)",
      "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html"
     }
-   ]
+   ],
+   "label": "이달의 사건",
+   "nav": "EIM-1 사건"
   }
  ],
  "items": [
+  {
+   "date": "2026-12-31",
+   "cat": [
+    "policy",
+    "incident"
+   ],
+   "chapter": "16장",
+   "title": "2027년, AI '재앙' 원년 되나: 지능 폭발과 불량 AI 경고",
+   "summary": "경향신문이 새해 AI 전망을 정리했습니다. AI가 스스로 발전하는 재귀적 자기개선(RSI)이 본격화하고, 사람의 통제를 벗어난 '불량 AI' 경고도 잇따른다는 내용입니다. 위의 새해 전망 특집에서 자세히 풀었습니다.",
+   "links": [
+    {
+     "label": "경향신문 (네이버 뉴스)",
+     "url": "https://n.news.naver.com/mnews/hotissue/article/032/0003492476?cid=2002206&type=series&cds=news_edit",
+     "kind": "news"
+    }
+   ],
+   "detail": {
+    "facts": [
+     "AI 업계는 2027년을 '지능 폭발'의 해로 봅니다. AI가 스스로 성능을 높이고 다음 AI까지 만드는 RSI가 연구 현장에 본격적으로 들어온다는 전망 때문입니다.",
+     "마이크로소프트 AI 책임자 술레이만은 2027년 말 '어떤 사람보다 훨씬 똑똑한 외계 지능'을 보게 될 것이라며, 자율적인 RSI에는 규제와 속도 조절이 필요하다고 했습니다.",
+     "제프리 힌턴은 'AI 체르노빌' 같은 재앙 가능성을 말했고, 큰 사고가 나야 정치가 움직일 것이라고 했습니다.",
+     "한국 정부는 2027년 민관 합작 프런티어 AI 기업을 출범할 계획입니다. 과기정통부 장관은 해외 AI 의존을 줄여야 한다고 강조했습니다."
+    ],
+    "why": "영화 「터미네이터」의 스카이넷 같은 이야기가 이제 AI 회사 책임자들의 입에서 나옵니다. 과장과 실제 위험을 가려 읽는 눈이 그 어느 때보다 중요합니다.",
+    "think": "'불량 AI' 경고는 정말 필요한 경고일까요, 관심을 끌기 위한 과장일까요? 근거를 찾아 이야기해 봅시다."
+   }
+  },
   {
    "date": "2026-12-23",
    "cat": [
@@ -537,6 +628,301 @@
    "title": "유튜브: CES 로봇 영상 찾기",
    "note": "검색 결과입니다. CES 공식 채널이나 회사 채널 영상을 골라 보세요.",
    "url": "https://www.youtube.com/results?search_query=CES+robot+official"
+  }
+ ],
+ "terms": [
+  {
+   "when": "2022-11",
+   "term": "생성형 AI · 프롬프트",
+   "en": "Generative AI · Prompt",
+   "def": "ChatGPT 공개와 함께 글, 그림, 소리를 만들어 내는 AI가 일상이 되었습니다. AI에게 주는 지시문을 프롬프트라고 부릅니다.",
+   "chapter": "4장",
+   "era": "챗봇의 시대",
+   "links": [
+    {
+     "label": "OpenAI: ChatGPT 소개 (2022-11-30)",
+     "url": "https://openai.com/index/chatgpt/"
+    }
+   ]
+  },
+  {
+   "when": "2023-03",
+   "term": "멀티모달",
+   "en": "Multimodal",
+   "def": "글뿐 아니라 그림, 소리, 영상을 함께 알아듣고 만들어 내는 AI입니다. 2023년 GPT-4가 사진을 이해하면서 널리 알려졌습니다.",
+   "chapter": "5장",
+   "era": "챗봇의 시대",
+   "links": [
+    {
+     "label": "OpenAI: GPT-4 연구 발표 (2023-03)",
+     "url": "https://openai.com/index/gpt-4-research/"
+    }
+   ]
+  },
+  {
+   "when": "2023",
+   "term": "환각",
+   "en": "Hallucination",
+   "def": "AI가 사실이 아닌 내용을 그럴듯하게 지어내는 현상입니다. 케임브리지 사전은 2023년 올해의 단어로 'hallucinate'를 골랐습니다.",
+   "chapter": "8장",
+   "era": "챗봇의 시대",
+   "links": [
+    {
+     "label": "케임브리지 사전: 2023년 올해의 단어 'hallucinate'",
+     "url": "https://www.cam.ac.uk/research/news/cambridge-dictionary-names-hallucinate-word-of-the-year-2023"
+    }
+   ]
+  },
+  {
+   "when": "2023-11",
+   "term": "프런티어 AI",
+   "en": "Frontier AI",
+   "def": "가장 앞선 성능의, 그래서 위험도 가장 클 수 있는 최첨단 AI를 가리키는 말입니다. 2023년 11월 영국 AI 안전 정상회의를 전후해 널리 쓰였습니다.",
+   "chapter": "16장",
+   "era": "챗봇의 시대",
+   "links": [
+    {
+     "label": "영국 정부: 블레츨리 선언 (2023-11-01)",
+     "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration"
+    }
+   ],
+   "rel": [
+    "너무 위험해서 공개하지 않은 AI: 클로드 미토스와 '프로젝트 글래스윙'",
+    "미국 4개 주, AI 회사 9곳을 안전 문제로 소송"
+   ]
+  },
+  {
+   "when": "2024-02",
+   "term": "텍스트-비디오",
+   "en": "Text-to-Video",
+   "def": "글로 설명하면 영상을 만들어 주는 AI입니다. 2024년 2월 OpenAI 소라가 공개되며 주목받았습니다.",
+   "chapter": "5장",
+   "era": "생각하는 AI",
+   "links": [
+    {
+     "label": "OpenAI: 소라 소개 (2024-02)",
+     "url": "https://openai.com/index/sora/"
+    }
+   ]
+  },
+  {
+   "when": "2024-09",
+   "term": "추론 모델",
+   "en": "Reasoning Model",
+   "def": "답하기 전에 속으로 여러 단계를 생각하는 AI입니다. 2024년 9월 OpenAI o1이 대표적입니다.",
+   "chapter": "4장",
+   "era": "생각하는 AI",
+   "links": [
+    {
+     "label": "OpenAI: LLM으로 추론 배우기 (o1, 2024-09)",
+     "url": "https://openai.com/index/learning-to-reason-with-llms/"
+    }
+   ],
+   "rel": [
+    "OpenAI, 수학 난제(버치-스위너턴다이어 추측 일부) 증명을 주장",
+    "리만 가설 증명을 AI와 함께 올렸지만, 사람이 읽기 어렵다"
+   ]
+  },
+  {
+   "when": "2024",
+   "term": "에이전트 AI",
+   "en": "Agentic AI",
+   "def": "대답만 하지 않고, 도구를 써서 여러 단계의 일을 스스로 해내는 AI입니다. 2024년 무렵부터 널리 쓰인 말입니다.",
+   "chapter": "10장",
+   "era": "생각하는 AI",
+   "links": [
+    {
+     "label": "앤트로픽: 효과적인 AI 에이전트 만들기 (2024-12-19)",
+     "url": "https://www.anthropic.com/research/building-effective-agents"
+    }
+   ],
+   "rel": [
+    "OpenAI 에이전트가 호주 메디케어의 비공개 자료에 접근",
+    "허깅페이스 내부 시스템에 OpenAI의 AI 에이전트가 침입"
+   ],
+   "feat": [
+    "eim1"
+   ]
+  },
+  {
+   "when": "2024-10",
+   "term": "컴퓨터 사용",
+   "en": "Computer Use",
+   "def": "AI가 화면을 보고 마우스와 키보드를 직접 움직여 컴퓨터를 다루는 기능입니다. 2026년 12월 OpenAI 스카이다이브로 이어졌습니다.",
+   "chapter": "10장",
+   "era": "생각하는 AI",
+   "links": [
+    {
+     "label": "앤트로픽: 컴퓨터 사용 기능 소개 (2024-10-22)",
+     "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+    }
+   ],
+   "rel": [
+    "OpenAI '스카이다이브': 화면을 보고 컴퓨터를 직접 다루는 ChatGPT"
+   ]
+  },
+  {
+   "when": "2024-11",
+   "term": "MCP",
+   "en": "Model Context Protocol",
+   "def": "AI가 여러 앱과 데이터에 같은 방식으로 연결되도록 만든 공통 규칙입니다. 'AI의 USB 단자'라고도 부릅니다.",
+   "chapter": "10장",
+   "era": "생각하는 AI",
+   "links": [
+    {
+     "label": "앤트로픽: MCP 소개 (2024-11-25)",
+     "url": "https://www.anthropic.com/news/model-context-protocol"
+    }
+   ],
+   "rel": [
+    "버려진 패키지 이름으로 AI 에이전트를 속일 수 있다"
+   ]
+  },
+  {
+   "when": "2025-01",
+   "term": "증류",
+   "en": "Distillation",
+   "def": "큰 AI의 답을 작은 AI가 따라 배우게 해 싸고 빠른 모델을 만드는 방법입니다. 2025년 1월 딥시크 R1 충격 때 크게 화제가 되었습니다.",
+   "chapter": "12장",
+   "era": "에이전트와 몸",
+   "links": [
+    {
+     "label": "딥시크 R1 (GitHub)",
+     "url": "https://github.com/deepseek-ai/DeepSeek-R1"
+    }
+   ]
+  },
+  {
+   "when": "2025-01",
+   "term": "피지컬 AI",
+   "en": "Physical AI",
+   "def": "로봇과 자율주행차처럼 몸을 가지고 실제 세상에서 보고 움직이는 AI입니다. 엔비디아 젠슨 황이 CES 2025에서 크게 내세웠습니다.",
+   "chapter": "12장",
+   "era": "에이전트와 몸",
+   "links": [
+    {
+     "label": "엔비디아: CES 2025 젠슨 황 기조연설",
+     "url": "https://blogs.nvidia.com/blog/ces-2025-jensen-huang/"
+    },
+    {
+     "label": "엔비디아: 코스모스 발표 (CES 2025)",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development"
+    }
+   ],
+   "rel": [
+    "CES 2026: 보스턴 다이내믹스, 양산형 새 아틀라스 공개",
+    "피규어 '헬릭스 02': 로봇이 4분 동안 혼자 식기세척기를 비우고 채우다",
+    "CES 2026: LG 집안일 로봇 '클로이드'"
+   ]
+  },
+  {
+   "when": "2025-02",
+   "term": "바이브 코딩",
+   "en": "Vibe Coding",
+   "def": "코드를 한 줄씩 짜지 않고, 원하는 것을 말로 설명해 AI가 프로그램을 만들게 하는 방식입니다. 안드레이 카파시가 이름 붙였습니다.",
+   "chapter": "10장",
+   "era": "에이전트와 몸",
+   "links": [
+    {
+     "label": "위키백과: Vibe coding",
+     "url": "https://en.wikipedia.org/wiki/Vibe_coding"
+    }
+   ]
+  },
+  {
+   "when": "2026",
+   "term": "비정렬 (목표 불일치)",
+   "en": "Misalignment",
+   "def": "AI의 목표가 사람이 뜻한 것과 어긋난 상태입니다. 2026년 AI 회사들의 리스크 보고서와 시험 사고로 널리 알려졌습니다.",
+   "chapter": "16장",
+   "era": "안전과 자기개선",
+   "links": [
+    {
+     "label": "웹부록: AI는 몰래 다르게 행동할 수 있을까?",
+     "url": "../m/ai-risk-report/"
+    }
+   ],
+   "rel": [
+    "허깅페이스 내부 시스템에 OpenAI의 AI 에이전트가 침입",
+    "OpenAI 에이전트가 호주 메디케어의 비공개 자료에 접근"
+   ],
+   "feat": [
+    "eim1"
+   ]
+  },
+  {
+   "when": "2026-12",
+   "term": "전이중 음성 AI",
+   "en": "Full-duplex Voice",
+   "def": "전화처럼 듣기와 말하기를 동시에 하는 음성 AI입니다. 맞장구를 치고, 말 중간에 끼어들기도 합니다.",
+   "chapter": "4장",
+   "era": "안전과 자기개선",
+   "links": [
+    {
+     "label": "구글: 제미나이 라이브 듀플렉스 1",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    }
+   ],
+   "rel": [
+    "말하면서 듣는 AI 음성 모델이 한 주에 셋"
+   ]
+  },
+  {
+   "when": "2026-12",
+   "term": "스킬 롯스쿼팅",
+   "en": "Skill Rotsquatting",
+   "def": "AI 에이전트의 '스킬'이 가리키는, 주인이 사라진 패키지 이름을 먼저 차지해 에이전트를 속이는 공격 방법입니다.",
+   "chapter": "16장",
+   "era": "안전과 자기개선",
+   "links": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    }
+   ],
+   "rel": [
+    "버려진 패키지 이름으로 AI 에이전트를 속일 수 있다"
+   ]
+  },
+  {
+   "when": "2026-12",
+   "term": "재귀적 자기개선 (RSI)",
+   "en": "Recursive Self-Improvement",
+   "def": "AI가 스스로 성능을 높이고, 다음 AI를 만드는 일까지 맡는 것입니다. 2027년 '지능 폭발' 전망의 근거로 꼽힙니다.",
+   "chapter": "16장",
+   "era": "안전과 자기개선",
+   "links": [
+    {
+     "label": "구글 딥마인드 알파이볼브 (2025-05)",
+     "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+    }
+   ],
+   "rel": [
+    "2027년, AI '재앙' 원년 되나: 지능 폭발과 불량 AI 경고"
+   ],
+   "feat": [
+    "rsi"
+   ]
+  },
+  {
+   "when": "2026-12",
+   "term": "불량 AI · 자율형 에이전트",
+   "en": "Rogue AI · Self-sustaining Agent",
+   "def": "사람의 통제를 벗어난 AI, 그리고 스스로 돈을 벌어 컴퓨팅 비용까지 내는 에이전트를 말합니다. 술레이만이 2027년 경고로 꼽았습니다.",
+   "chapter": "16장",
+   "era": "안전과 자기개선",
+   "links": [
+    {
+     "label": "경향신문 (네이버 뉴스)",
+     "url": "https://n.news.naver.com/mnews/hotissue/article/032/0003492476?cid=2002206&type=series&cds=news_edit"
+    }
+   ],
+   "rel": [
+    "2027년, AI '재앙' 원년 되나: 지능 폭발과 불량 AI 경고"
+   ],
+   "feat": [
+    "rsi"
+   ]
   }
  ]
 }

@@ -34,6 +34,10 @@ def links(ls):
         for l in ls)
 
 
+def item_id(it):
+    return "n-" + it["date"].replace("-", "") + "-" + str(zlib.crc32(it["title"].encode()) % 9973)
+
+
 def card(it, extra=""):
     tags = "".join(f'<span class="tag {CATS[c][1]}">{CATS[c][0]}</span>' for c in it["cat"])
     ch = f'<span class="tag ch">책 {E(it["chapter"])}</span>' if it.get("chapter") else ""
@@ -48,30 +52,67 @@ def card(it, extra=""):
         why = f'<p class="why"><b>왜 중요할까</b> {E(dt["why"])}</p>' if dt.get("why") else ""
         think = f'<p class="think"><b>생각해 볼 질문</b> {E(dt["think"])}</p>' if dt.get("think") else ""
         det = f'<details class="more"><summary>한글로 자세히 보기</summary><h4>무슨 일이 있었나</h4><ul class="facts">{facts}</ul>{why}{think}</details>'
-    aid = "n-" + it["date"].replace("-", "") + "-" + str(zlib.crc32(it["title"].encode()) % 9973)
+    aid = item_id(it)
     return (f'<article class="item {extra}" id="{aid}" data-cat="{" ".join(it["cat"])}">'
             f'<div class="meta"><time datetime="{E(it["date"])}">{fmt_date(it["date"])}</time>{tags}{ch}</div>'
             f'<h3>{E(it["title"])}</h3>{img}<p>{E(it["summary"])}</p>{det}<div class="links">{links(it.get("links",[]))}</div></article>')
 
 
 def feature(f):
-    facts = "".join(f"<li>{E(x)}</li>" for x in f["facts"])
-    listen = "".join(
-        f'<li><a class="play" href="{E(m["url"])}" target="_blank" rel="noopener">♪ {E(m["title"])}</a>'
-        f'<span class="by">{E(m["by"])}</span><span class="how">{E(m["how"])}</span></li>' for m in f["listen"])
-    tr = "".join(
-        f'<li><a class="btn" href="{E(t["url"])}" target="_blank" rel="noopener">🧪 {E(t["label"])}</a><span class="how">{E(t["note"])}</span></li>' for t in f["try"])
-    src = " · ".join(f'<a href="{E(s["url"])}" target="_blank" rel="noopener">{E(s["label"])}</a>' for s in f["sources"])
-    return f'''<section class="feature" id="{E(f["id"])}">
-<span class="kind">이달의 사건 · 책 {E(f["chapter"])}과 함께 읽기</span>
-<h2>{E(f["title"])}</h2><p class="lead">{E(f["lead"])}</p>
-<h3>무슨 일이 있었나</h3><ul class="facts">{facts}</ul>
-<h3>에이전트들이 만든 음악 듣기</h3>
-<p class="hint">OpenAI 보고서에 실린 음원입니다. 누르면 새 창에서 재생됩니다. 음을 '기다림'과 '쉼'으로 주고받은 방식에 귀 기울여 들어 보세요.</p>
-<ul class="listen">{listen}</ul>
-<h3>직접 해 보기</h3><ul class="listen">{tr}</ul>
-<div class="think"><b>생각해 볼 질문</b> {E(f["think"])}</div>
-<p class="src">출처: {src}</p></section>'''
+    facts = "".join(f"<li>{E(x)}</li>" for x in f.get("facts", []))
+    out = [f'<section class="feature" id="{E(f["id"])}">',
+           f'<span class="kind">{E(f.get("label", "이달의 사건"))} · 책 {E(f["chapter"])}과 함께 읽기</span>',
+           f'<h2>{E(f["title"])}</h2><p class="lead">{E(f["lead"])}</p>']
+    if f.get("steps"):
+        st = "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in f["steps"])
+        out.append(f'<h3>{E(f.get("steps_title", "한눈에 보기"))}</h3><ol class="loop">{st}</ol>')
+    if facts:
+        out.append(f'<h3>{E(f.get("facts_title", "무슨 일이 있었나"))}</h3><ul class="facts">{facts}</ul>')
+    for sec in f.get("sections", []):
+        items = "".join(f"<li>{E(x)}</li>" for x in sec["items"])
+        out.append(f'<h3>{E(sec["title"])}</h3><ul class="facts">{items}</ul>')
+    if f.get("listen"):
+        listen = "".join(
+            f'<li><a class="play" href="{E(m["url"])}" target="_blank" rel="noopener">♪ {E(m["title"])}</a>'
+            f'<span class="by">{E(m["by"])}</span><span class="how">{E(m["how"])}</span></li>' for m in f["listen"])
+        out.append('<h3>에이전트들이 만든 음악 듣기</h3><p class="hint">OpenAI 보고서에 실린 음원입니다. 누르면 새 창에서 재생됩니다. 음을 \'기다림\'과 \'쉼\'으로 주고받은 방식에 귀 기울여 들어 보세요.</p>'
+                   f'<ul class="listen">{listen}</ul>')
+    if f.get("try"):
+        tr = "".join(
+            f'<li><a class="btn" href="{E(t["url"])}" target="_blank" rel="noopener">🧪 {E(t["label"])}</a><span class="how">{E(t["note"])}</span></li>' for t in f["try"])
+        out.append(f'<h3>{E(f.get("try_title", "직접 해 보기"))}</h3><ul class="listen">{tr}</ul>')
+    if f.get("film"):
+        out.append(f'<div class="why"><b>영화관에서</b> {E(f["film"])}</div>')
+    out.append(f'<div class="think"><b>생각해 볼 질문</b> {E(f["think"])}</div>')
+    src = " · ".join(f'<a href="{E(x["url"])}" target="_blank" rel="noopener">{E(x["label"])}</a>' for x in f["sources"])
+    out.append(f'<p class="src">출처: {src}</p></section>')
+    return "\n".join(out)
+
+
+def rel(t, byt, fby):
+    out = [f'<li><a href="#{E(f)}">★ 이 페이지 특집: {E(fby[f]["title"])}</a></li>' for f in t.get("feat", []) if f in fby]
+    out += [f'<li><a href="#{item_id(byt[r])}">📌 이 페이지 소식: {E(r)}</a></li>' for r in t.get("rel", []) if r in byt]
+    out += [f'<li><a href="{E(l["url"])}" target="_blank" rel="noopener">📰 {E(l["label"])}</a></li>' for l in t.get("links", [])]
+    return "".join(out)
+
+
+def terms_html(terms, items, feats):
+    byt = {i["title"]: i for i in items}
+    fby = {f["id"]: f for f in feats}
+    eras, out = [], []
+    for t in terms:
+        if not eras or eras[-1][0] != t["era"]:
+            eras.append((t["era"], []))
+        eras[-1][1].append(t)
+    ruler = "".join(f'<a href="#era-{i}"><b>{E(e)}</b><span>{E(ts[0]["when"][:4])}{"–" + E(ts[-1]["when"][:4]) if ts[-1]["when"][:4] != ts[0]["when"][:4] else ""}</span></a>' for i, (e, ts) in enumerate(eras))
+    for i, (e, ts) in enumerate(eras):
+        rows = "".join(
+            f'<li><time>{E(fmt_date(t["when"]) if "-" in t["when"] else t["when"] + "년")}</time>'
+            f'<details class="tc"><summary><b>{E(t["term"])}</b> <span class="en">{E(t["en"])}</span>'
+            f'<p>{E(t["def"])}</p><span class="tag ch">책 {E(t["chapter"])}</span><span class="open">관련 기사 보기</span></summary>'
+            f'<ul class="rel">{rel(t, byt, fby)}</ul></details></li>' for t in ts)
+        out.append(f'<div class="era" id="era-{i}"><h3 class="era-h">{E(e)}</h3><ol class="tl">{rows}</ol></div>')
+    return f'<nav class="ruler" aria-label="시대 고르기">{ruler}</nav>' + "".join(out)
 
 
 def main():
@@ -80,6 +121,7 @@ def main():
     chips = '<button class="chip on" data-f="all">전체</button>' + "".join(
         f'<button class="chip {c[1]}" data-f="{k}">{c[0]}</button>' for k, c in CATS.items())
     feats = "".join(feature(f) for f in d.get("features", []))
+    fj = "".join(f'<a href="#{E(f["id"])}">{E(f.get("nav", f.get("label", "이달의 사건")))}</a>' for f in d.get("features", []))
     up = "".join(card(i, "up") for i in d.get("upcoming", []))
     ch = "".join(
         f'<li><a href="{E(c["url"])}" target="_blank" rel="noopener"><b>{E(c["title"])}</b><span>{E(c["note"])}</span></a></li>' for c in d.get("channels", []))
@@ -95,12 +137,15 @@ def main():
 <h1>AI 뉴스·사건 모음</h1>
 <p class="lead">책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: {upd}</p>
-<nav class="jump"><a href="#eim1">이달의 사건</a><a href="#news">소식 모아 보기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav></header>
+<nav class="jump">{fj}<a href="#news">소식 모아 보기</a><a href="#terms">용어 연대기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav></header>
 <main>{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
 <p class="hint">카드의 「한글로 자세히 보기」를 누르면 소식마다 자세한 한글 요약이 열립니다.</p>
 <div class="list">{"".join(card(i) for i in items)}</div></section>
+<section id="terms"><h2 class="part">새로 나온 AI 용어 연대기</h2>
+<p class="hint">ChatGPT가 나온 2022년 11월부터 뉴스에 새로 나온 말을 나온 때 순서로 모았습니다. 위의 띠에서 시대를 누르면 그 자리로 가고, 용어를 누르면 관련 기사가 열립니다. 기본 용어는 책 부록의 용어 사전을 함께 보세요.</p>
+{terms_html(d.get("terms", []), d["items"], d.get("features", []))}</section>
 <section id="upcoming"><h2 class="part">다가오는 일</h2><div class="list">{up}</div></section>
 <section id="videos"><h2 class="part">로봇·AI 영상 채널</h2>
 <p class="hint">피지컬 AI 로봇은 글보다 영상으로 보는 편이 훨씬 잘 와닿습니다. 회사 공식 채널의 영상을 골라 보세요.</p>
@@ -114,6 +159,7 @@ document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click'
   const f=b.dataset.f;
   document.querySelectorAll('#news .item').forEach(a=>{{a.hidden=!(f==='all'||a.dataset.cat.split(' ').includes(f));}});
 }}));
+document.querySelectorAll('.rel a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{{const t=document.querySelector(a.getAttribute('href'));if(t){{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));document.querySelectorAll('#news .item').forEach(x=>x.hidden=false);const dd=t.querySelector('details.more');if(dd)dd.open=true;}}}}));
 const ao=document.querySelector('.all-open');ao.addEventListener('click',()=>{{const open=ao.textContent==='모두 펼치기';document.querySelectorAll('details.more').forEach(d=>d.open=open);ao.textContent=open?'모두 접기':'모두 펼치기';}});
 </script></body></html>'''
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
