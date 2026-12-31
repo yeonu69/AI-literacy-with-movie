@@ -138,7 +138,7 @@ def main():
 <p class="lead">책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: {upd}</p>
 </header>
-<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a>{fj}<a href="#news">소식 모아 보기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
+<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a>{fj}<a href="#news">소식 모아 보기</a><a href="#photos">로봇 사진</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
 <main>{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
@@ -147,6 +147,9 @@ def main():
 <section id="terms"><h2 class="part">새로 나온 AI 용어 연대기</h2>
 <p class="hint">ChatGPT가 나온 2022년 11월부터 뉴스에 새로 나온 말을 나온 때 순서로 모았습니다. 위의 띠에서 시대를 누르면 그 자리로 가고, 용어를 누르면 관련 기사가 열립니다. 기본 용어는 책 부록의 용어 사전을 함께 보세요.</p>
 {terms_html(d.get("terms", []), d["items"], d.get("features", []))}</section>
+<section id="photos"><h2 class="part">책 속 로봇, 사진으로 보기</h2>
+<p class="hint">책에는 로봇 사진 대신 이 주소를 실었습니다. 회사 공식 페이지와 뉴스에서 실제 사진과 영상을 보세요.</p>
+<ul class="photos">{"".join(f'<li id="{E(x["id"])}"><span class="tag ch">{E(x["no"])}</span><b>{E(x["title"])}</b>' + "".join(f'<a href="{E(l["url"])}" target="_blank" rel="noopener">📷 {E(l["label"])}</a>' for l in x["links"]) + '</li>' for x in d.get("photos", []))}</ul></section>
 <section id="upcoming"><h2 class="part">다가오는 일</h2><div class="list">{up}</div></section>
 <section id="videos"><h2 class="part">로봇·AI 영상 채널</h2>
 <p class="hint">피지컬 AI 로봇은 글보다 영상으로 보는 편이 훨씬 잘 와닿습니다. 회사 공식 채널의 영상을 골라 보세요.</p>
