@@ -137,7 +137,8 @@ def main():
 <h1>AI 뉴스·사건 모음</h1>
 <p class="lead">책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: {upd}</p>
-<nav class="jump">{fj}<a href="#news">소식 모아 보기</a><a href="#terms">용어 연대기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav></header>
+</header>
+<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a>{fj}<a href="#news">소식 모아 보기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
 <main>{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>

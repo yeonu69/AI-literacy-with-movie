@@ -79,3 +79,9 @@ details.tc .open{float:right;font-size:13px;font-weight:700;color:var(--rose)}de
 details.tc:hover{border-color:var(--blue)}
 .rel{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px;font-size:14.5px}
 .rel a{color:var(--blue);text-decoration:none}.rel a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.96);backdrop-filter:blur(4px);padding:8px 0;margin:-20px 0 -12px;border-bottom:1.5px solid var(--line);flex-wrap:nowrap;overflow-x:auto}
+.topnav a{white-space:nowrap}
+.topnav a.hot{background:var(--blue);color:#fff;border:1.5px solid var(--blue)}
+.topnav a.hot:hover{background:var(--violet)}
+section,.era,.feature{scroll-margin-top:64px}
+nav.topnav{flex-wrap:nowrap}

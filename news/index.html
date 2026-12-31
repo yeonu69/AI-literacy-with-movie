@@ -84,12 +84,19 @@ details.tc .open{float:right;font-size:13px;font-weight:700;color:var(--rose)}de
 details.tc:hover{border-color:var(--blue)}
 .rel{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px;font-size:14.5px}
 .rel a{color:var(--blue);text-decoration:none}.rel a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.96);backdrop-filter:blur(4px);padding:8px 0;margin:-20px 0 -12px;border-bottom:1.5px solid var(--line);flex-wrap:nowrap;overflow-x:auto}
+.topnav a{white-space:nowrap}
+.topnav a.hot{background:var(--blue);color:#fff;border:1.5px solid var(--blue)}
+.topnav a.hot:hover{background:var(--violet)}
+section,.era,.feature{scroll-margin-top:64px}
+nav.topnav{flex-wrap:nowrap}
 </style></head><body><div class="wrap">
 <header class="top"><span class="eyebrow">영화관으로 간 AI 리터러시 · 웹부록 · 16장과 함께 보기</span>
 <h1>AI 뉴스·사건 모음</h1>
 <p class="lead">책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: 2026년 12월 31일</p>
-<nav class="jump"><a href="#rsi">2027 전망: RSI</a><a href="#eim1">EIM-1 사건</a><a href="#news">소식 모아 보기</a><a href="#terms">용어 연대기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav></header>
+</header>
+<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a><a href="#rsi">2027 전망: RSI</a><a href="#eim1">EIM-1 사건</a><a href="#news">소식 모아 보기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
 <main><section class="feature" id="rsi">
 <span class="kind">새해 전망 특집 · 책 16장과 함께 읽기</span>
 <h2>AI가 AI를 만드는 해? 재귀적 자기개선(RSI)과 &#x27;지능 폭발&#x27;</h2><p class="lead">AI 업계에서는 2027년이 AI의 &#x27;지능 폭발&#x27;이 나타나는 해가 될 것이라는 전망이 나옵니다. 근거는 재귀적 자기개선(RSI, Recursive Self-Improvement)입니다. AI가 스스로 성능을 높이고, 더 나아가 다음 AI를 만드는 일까지 맡게 된다는 뜻입니다. 지금까지 사람 연구자가 하던 일을 AI가 직접 하게 되는 것입니다. 범용 인공지능(AGI)이나 초인공지능(ASI)이 언제 올지는 의견이 갈리지만, RSI가 본궤도에 오를 것이라는 데에는 대체로 고개를 끄덕이는 분위기입니다(경향신문, 2026년 12월 31일).</p>
