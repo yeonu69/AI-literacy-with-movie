@@ -46,3 +46,13 @@ figure{margin:0}figure img{width:100%;border-radius:8px}figcaption{font-size:12p
 .chan b{font-family:var(--f-hand);font-size:20px;color:var(--teal)}.chan span{font-size:14px;color:var(--ink-soft)}
 footer{border-top:1.5px solid var(--line);padding-top:14px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:10px}
 footer .links a{color:var(--blue)}
+details.more{border-top:1px dashed var(--line);padding-top:6px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--rose);font-size:15px}
+details.more[open] summary{margin-bottom:6px}
+details.more h4{margin:4px 0;font-size:15px;color:var(--blue)}
+details.more .facts{font-size:14.5px;padding-left:18px}
+.why,.item .think{font-size:14.5px;margin-top:6px}
+.why{background:var(--lav);padding:8px 10px;border-radius:6px}
+.item .think{background:var(--amber-bg);padding:8px 10px;border-radius:6px;border-left:3px solid var(--amber)}
+.chip.all-open{border-style:dashed}
+.item:has(details[open]){grid-column:1/-1}

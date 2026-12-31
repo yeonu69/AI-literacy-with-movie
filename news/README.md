@@ -10,4 +10,5 @@
    - `links`: `kind`는 `news`, `video`, `try`, `image`, `audio`
    - `image`(선택): `{"src": "img/파일.jpg", "alt": "…", "credit": "출처·라이선스"}`. 직접 찍었거나 이용이 허락된 사진만 `news/img/`에 넣습니다. 영화 장면 사진은 넣지 않습니다.
 2. 큰 사건은 `features`에 특집으로, 아직 열리지 않은 행사는 `upcoming`에 넣습니다.
-3. `updated` 날짜를 바꾸고 `python3 news/build.py`를 실행합니다. `index.html`을 직접 고치지 않습니다.
+3. 소식마다 `detail`({"facts": [...], "why": "...", "think": "..."})을 넣으면 카드에 「한글로 자세히 보기」가 생깁니다.
+4. `updated` 날짜를 바꾸고 `python3 news/build.py`를 실행합니다. `index.html`을 직접 고치지 않습니다.
