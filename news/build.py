@@ -4,7 +4,7 @@
 사용법: 이 폴더의 items.json에 소식을 더한 뒤 `python3 news/build.py`를 실행하면
 news/index.html이 새로 만들어집니다. 표준 라이브러리만 씁니다.
 """
-import json, os, html
+import json, os, html, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(str(s), quote=True)
@@ -41,9 +41,17 @@ def card(it, extra=""):
     if it.get("image"):
         im = it["image"]
         img = f'<figure><img src="{E(im["src"])}" alt="{E(im.get("alt",""))}" loading="lazy"><figcaption>{E(im.get("credit",""))}</figcaption></figure>'
-    return (f'<article class="item {extra}" data-cat="{" ".join(it["cat"])}">'
+    det = ""
+    if it.get("detail"):
+        dt = it["detail"]
+        facts = "".join(f"<li>{E(x)}</li>" for x in dt.get("facts", []))
+        why = f'<p class="why"><b>왜 중요할까</b> {E(dt["why"])}</p>' if dt.get("why") else ""
+        think = f'<p class="think"><b>생각해 볼 질문</b> {E(dt["think"])}</p>' if dt.get("think") else ""
+        det = f'<details class="more"><summary>한글로 자세히 보기</summary><h4>무슨 일이 있었나</h4><ul class="facts">{facts}</ul>{why}{think}</details>'
+    aid = "n-" + it["date"].replace("-", "") + "-" + str(zlib.crc32(it["title"].encode()) % 9973)
+    return (f'<article class="item {extra}" id="{aid}" data-cat="{" ".join(it["cat"])}">'
             f'<div class="meta"><time datetime="{E(it["date"])}">{fmt_date(it["date"])}</time>{tags}{ch}</div>'
-            f'<h3>{E(it["title"])}</h3>{img}<p>{E(it["summary"])}</p><div class="links">{links(it.get("links",[]))}</div></article>')
+            f'<h3>{E(it["title"])}</h3>{img}<p>{E(it["summary"])}</p>{det}<div class="links">{links(it.get("links",[]))}</div></article>')
 
 
 def feature(f):
@@ -90,7 +98,8 @@ def main():
 <nav class="jump"><a href="#eim1">이달의 사건</a><a href="#news">소식 모아 보기</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav></header>
 <main>{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
-<div class="chips" role="group" aria-label="분류 고르기">{chips}</div>
+<div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
+<p class="hint">카드의 「한글로 자세히 보기」를 누르면 소식마다 자세한 한글 요약이 열립니다.</p>
 <div class="list">{"".join(card(i) for i in items)}</div></section>
 <section id="upcoming"><h2 class="part">다가오는 일</h2><div class="list">{up}</div></section>
 <section id="videos"><h2 class="part">로봇·AI 영상 채널</h2>
@@ -100,11 +109,12 @@ def main():
 <div class="links"><a href="../">웹부록 첫 화면</a><a href="../story/16/">16장 숨은 이야기</a><a href="../m/ai-risk-report/">16장 리스크 보고서 읽기</a><a href="../m/ai-industry/">12장 숫자로 보는 AI 산업</a></div></footer>
 </div>
 <script>
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{{
-  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{{
+  document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x===b));
   const f=b.dataset.f;
   document.querySelectorAll('#news .item').forEach(a=>{{a.hidden=!(f==='all'||a.dataset.cat.split(' ').includes(f));}});
 }}));
+const ao=document.querySelector('.all-open');ao.addEventListener('click',()=>{{const open=ao.textContent==='모두 펼치기';document.querySelectorAll('details.more').forEach(d=>d.open=open);ao.textContent=open?'모두 접기':'모두 펼치기';}});
 </script></body></html>'''
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
     print("news/index.html:", len(items), "items")
