@@ -13,3 +13,9 @@
 3. 소식마다 `detail`({"facts": [...], "why": "...", "think": "..."})을 넣으면 카드에 「한글로 자세히 보기」가 생깁니다.
 4. 새 용어는 `terms`에 넣습니다(`when`, `term`, `en`, `def`, `chapter`, `era`, `links`, 이 페이지 소식 제목 `rel`, 특집 id `feat`). 2022년 11월부터 시간 순서로 둡니다.
 5. `updated` 날짜를 바꾸고 `python3 news/build.py`를 실행합니다. `index.html`을 직접 고치지 않습니다.
+
+## 16장 연장판 필드 (2027-01-01~)
+- `book16`: 「16장 한눈에」 절 목록 (parts → sec {no,title,easy,go}). 각 절 anchor = `#s16-3-6` 꼴. 소식의 `book`이 그 절을 가리키면 자동으로 「이 절과 이어지는 소식」에 붙습니다.
+- `weeks`: 주간 쉬운 요약 (최신을 맨 앞에). points 안의 `(16.3.6)`은 자동 링크. `rel` = 소식 title.
+- 소식마다 `easy`(쉽게 말하면 한 줄), `book`[{sec,title,note}], `words`[{t,d}] 를 꼭 넣습니다.
+- 업데이트: 매주 월·수 오전 + 큰 사건이 있을 때 수시.
