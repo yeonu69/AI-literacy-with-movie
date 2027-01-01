@@ -4,7 +4,7 @@
 사용법: 이 폴더의 items.json에 소식을 더한 뒤 `python3 news/build.py`를 실행하면
 news/index.html이 새로 만들어집니다. 표준 라이브러리만 씁니다.
 """
-import json, os, html, zlib
+import json, re, os, html, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(str(s), quote=True)
@@ -38,6 +38,24 @@ def item_id(it):
     return "n-" + it["date"].replace("-", "") + "-" + str(zlib.crc32(it["title"].encode()) % 9973)
 
 
+def sec_id(no):
+    return "s" + re.sub(r"[^0-9]+", "-", no).strip("-")
+
+
+def book_html(it):
+    bk = it.get("book", [])
+    wd = it.get("words", [])
+    out = ""
+    if bk:
+        li = "".join(
+            f'<li><a class="bk" href="#{sec_id(b["sec"])}">{E(b["sec"])}</a> <b>{E(b["title"])}</b> {E(b["note"])}</li>' if b["sec"].startswith("16")
+            else f'<li><span class="bk">{E(b["sec"])}</span> <b>{E(b["title"])}</b> {E(b["note"])}</li>' for b in bk)
+        out += f'<h4>📘 책과 연결</h4><ul class="book">{li}</ul>'
+    if wd:
+        out += '<h4>🔤 용어 풀이</h4><dl class="words">' + "".join(f'<dt>{E(w["t"])}</dt><dd>{E(w["d"])}</dd>' for w in wd) + '</dl>'
+    return out
+
+
 def card(it, extra=""):
     tags = "".join(f'<span class="tag {CATS[c][1]}">{CATS[c][0]}</span>' for c in it["cat"])
     ch = f'<span class="tag ch">책 {E(it["chapter"])}</span>' if it.get("chapter") else ""
@@ -51,11 +69,12 @@ def card(it, extra=""):
         facts = "".join(f"<li>{E(x)}</li>" for x in dt.get("facts", []))
         why = f'<p class="why"><b>왜 중요할까</b> {E(dt["why"])}</p>' if dt.get("why") else ""
         think = f'<p class="think"><b>생각해 볼 질문</b> {E(dt["think"])}</p>' if dt.get("think") else ""
-        det = f'<details class="more"><summary>한글로 자세히 보기</summary><h4>무슨 일이 있었나</h4><ul class="facts">{facts}</ul>{why}{think}</details>'
+        det = f'<details class="more"><summary>한글로 자세히 보기 · 책과 연결 · 용어 풀이</summary><h4>무슨 일이 있었나</h4><ul class="facts">{facts}</ul>{why}{book_html(it)}{think}</details>'
+    easy = f'<p class="easy"><b>쉽게 말하면</b> {E(it["easy"])}</p>' if it.get("easy") else ""
     aid = item_id(it)
     return (f'<article class="item {extra}" id="{aid}" data-cat="{" ".join(it["cat"])}">'
             f'<div class="meta"><time datetime="{E(it["date"])}">{fmt_date(it["date"])}</time>{tags}{ch}</div>'
-            f'<h3>{E(it["title"])}</h3>{img}<p>{E(it["summary"])}</p>{det}<div class="links">{links(it.get("links",[]))}</div></article>')
+            f'<h3>{E(it["title"])}</h3>{img}{easy}<p>{E(it["summary"])}</p>{det}<div class="links">{links(it.get("links",[]))}</div></article>')
 
 
 def feature(f):
@@ -115,6 +134,41 @@ def terms_html(terms, items, feats):
     return f'<nav class="ruler" aria-label="시대 고르기">{ruler}</nav>' + "".join(out)
 
 
+def book16_html(b, items):
+    if not b:
+        return ""
+    bysec = {}
+    for it in items:
+        for x in it.get("book", []):
+            bysec.setdefault(x["sec"], []).append(it)
+    parts = []
+    for p in b["parts"]:
+        li = []
+        for x in p["sec"]:
+            rel_items = bysec.get(x["no"], [])
+            r = "".join(f'<a href="#{item_id(i)}">{E(i["title"])}</a>' for i in rel_items)
+            go = f' <a class="go" href="{E(x["go"])}">더 보기 →</a>' if x.get("go") else ""
+            li.append(f'<li id="{sec_id(x["no"])}"><span class="no">{E(x["no"])}</span><b>{E(x["title"])}</b><p>{E(x["easy"])}{go}</p>'
+                      + (f'<details class="srel"><summary>이 절과 이어지는 소식 {len(rel_items)}개</summary><div class="rel">{r}</div></details>' if rel_items else "") + '</li>')
+        parts.append(f'<div class="b16part"><h3>{E(p["title"])}</h3><ol class="b16">{"".join(li)}</ol></div>')
+    web = "".join(f'<a href="{E(w["url"])}">{E(w["label"])}</a>' for w in b.get("web", []))
+    return (f'<section id="book16"><h2 class="part">📘 {E(b["title"])}</h2><p class="lead2">{E(b["lead"])}</p>'
+            f'<div class="b16grid">{"".join(parts)}</div><div class="links b16web">{web}</div></section>')
+
+
+def weeks_html(ws, items):
+    if not ws:
+        return ""
+    byt = {i["title"]: i for i in items}
+    out = []
+    for k, w in enumerate(ws):
+        pts = "".join("<li>" + re.sub(r"\((16\.[0-9.~]+)\)", lambda m: "(" + " · ".join(f'<a class="bk" href="#{sec_id(n)}">{n}</a>' for n in m.group(1).split("~")) + ")", E(x)) + "</li>" for x in w["points"])
+        r = "".join(f'<a href="#{item_id(byt[t])}">{E(t)}</a>' for t in w.get("rel", []) if t in byt)
+        out.append(f'<details class="week" id="{E(w["id"])}"{" open" if k == 0 else ""}><summary><span class="range">{E(w["range"])}</span> <b>{E(w["title"])}</b></summary>'
+                   f'<p>{E(w["lead"])}</p><ol class="pts">{pts}</ol><div class="rel">{r}</div></details>')
+    return f'<section id="weekly"><h2 class="part">🗞️ 이번 주 AI, 쉽게 읽기</h2><p class="hint">괄호 안 숫자는 책 16장의 관련 절입니다. 누르면 위의 「16장 한눈에」로 갑니다.</p>{"".join(out)}</section>'
+
+
 def main():
     d = json.load(open(os.path.join(HERE, "items.json"), encoding="utf-8"))
     items = sorted(d["items"], key=lambda x: x["date"], reverse=True)
@@ -135,11 +189,11 @@ def main():
 <style>{css}</style></head><body><div class="wrap">
 <header class="top"><span class="eyebrow">영화관으로 간 AI 리터러시 · 웹부록 · 16장과 함께 보기</span>
 <h1>AI 뉴스·사건 모음</h1>
-<p class="lead">책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
+<p class="lead">이 페이지는 책 16장 「AI와 함께 설계하는 미래」의 살아 있는 연장판입니다. 책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: {upd}</p>
 </header>
-<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a>{fj}<a href="#news">소식 모아 보기</a><a href="#photos">로봇 사진</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
-<main>{feats}
+<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a><a class="hot2" href="#weekly">🗞️ 이번 주 AI</a><a href="#book16">📘 16장 한눈에</a>{fj}<a href="#news">소식 모아 보기</a><a href="#photos">로봇 사진</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
+<main>{weeks_html(d.get("weeks", []), items)}{book16_html(d.get("book16"), items)}{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
 <p class="hint">카드의 「한글로 자세히 보기」를 누르면 소식마다 자세한 한글 요약이 열립니다.</p>
