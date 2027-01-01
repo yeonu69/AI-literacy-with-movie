@@ -146,19 +146,16 @@ def book16_html(b, items):
     for it in items:
         for x in it.get("book", []):
             bysec.setdefault(x["sec"], []).append(it)
-    parts = []
+    chips = []
     for p in b["parts"]:
-        li = []
         for x in p["sec"]:
-            rel_items = bysec.get(x["no"], [])
-            r = "".join(f'<a href="#{item_id(i)}">{E(i["title"])}</a>' for i in rel_items)
-            go = f' <a class="go" href="{E(x["go"])}">더 보기 →</a>' if x.get("go") else ""
-            li.append(f'<li id="{sec_id(x["no"])}"><span class="no">{E(x["no"])}</span><b>{E(x["title"])}</b><p>{E(x["easy"])}{go}</p>'
-                      + (f'<details class="srel"><summary>이 절과 이어지는 소식 {len(rel_items)}개</summary><div class="rel">{r}</div></details>' if rel_items else "") + '</li>')
-        parts.append(f'<div class="b16part"><h3>{E(p["title"])}</h3><ol class="b16">{"".join(li)}</ol></div>')
-    web = "".join(f'<a href="{E(w["url"])}">{E(w["label"])}</a>' for w in b.get("web", []))
-    return (f'<section id="book16"><h2 class="part">📘 {E(b["title"])}</h2><p class="lead2">{E(b["lead"])}</p>'
-            f'<div class="b16grid">{"".join(parts)}</div><div class="links b16web">{web}</div></section>')
+            r = bysec.get(x["no"], [])
+            rel = "".join(f'<a href="#{item_id(i)}">{E(i["title"])}</a>' for i in r)
+            chips.append(f'<details class="s16" id="{sec_id(x["no"])}"><summary><span class="no">{E(x["no"])}</span>{E(x.get("short", x["title"]))}'
+                         + (f' <span class="cnt">{len(r)}</span>' if r else "") + f'</summary><div class="rel">{rel or "아직 이어진 소식이 없습니다."}</div></details>')
+    web = " · ".join(f'<a href="{E(w["url"])}">{E(w["label"])}</a>' for w in b.get("web", []))
+    return (f'<section id="book16" class="b16mini"><p><b>📘 16장에 이은 살아 있는 장</b> 소식마다 「책과 연결」에 16장의 어느 절과 이어지는지 적었습니다. 절 번호를 누르면 그 절과 이어진 소식이 열립니다.</p>'
+            f'<div class="s16s">{"".join(chips)}</div><p class="b16web">함께 보기: {web}</p></section>')
 
 
 def weeks_html(ws, items):
@@ -171,7 +168,7 @@ def weeks_html(ws, items):
         r = "".join(f'<a href="#{item_id(byt[t])}">{E(t)}</a>' for t in w.get("rel", []) if t in byt)
         out.append(f'<details class="week" id="{E(w["id"])}"{" open" if k == 0 else ""}><summary><span class="range">{E(w["range"])}</span> <b>{E(w["title"])}</b></summary>'
                    f'<p>{E(w["lead"])}</p><ol class="pts">{pts}</ol><div class="rel">{r}</div></details>')
-    return f'<section id="weekly"><h2 class="part">🗞️ 이번 주 AI, 쉽게 읽기</h2><p class="hint">괄호 안 숫자는 책 16장의 관련 절입니다. 누르면 위의 「16장 한눈에」로 갑니다.</p>{"".join(out)}</section>'
+    return f'<section id="weekly"><h2 class="part">🗞️ 이번 주 AI, 쉽게 읽기</h2><p class="hint">괄호 안 숫자는 책 16장의 관련 절입니다. 누르면 위 상자에서 그 절과 이어진 소식이 열립니다.</p>{"".join(out)}</section>'
 
 
 def main():
@@ -194,11 +191,11 @@ def main():
 <style>{css}</style></head><body><div class="wrap">
 <header class="top"><span class="eyebrow">영화관으로 간 AI 리터러시 · 웹부록 · 16장과 함께 보기</span>
 <h1>AI 뉴스·사건 모음</h1>
-<p class="lead">이 페이지는 책 16장 「AI와 함께 설계하는 미래」의 살아 있는 연장판입니다. 책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
+<p class="lead">이 페이지는 책 16장 「AI와 함께 설계하는 미래」에 이은 살아 있는 장입니다. 책이 나온 뒤에도 AI 이야기는 계속됩니다. 새로 나온 사건, 피지컬 AI 로봇의 발전, CES 소식, 공개된 영상을 한곳에 모아 계속 더합니다. 영화가 던진 질문이 현실에서 어떻게 이어지는지 함께 살펴보세요.</p>
 <p class="upd">마지막 업데이트: {upd}</p>
 </header>
-<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a><a class="hot2" href="#weekly">🗞️ 이번 주 AI</a><a href="#book16">📘 16장 한눈에</a>{fj}<a href="#news">소식 모아 보기</a><a href="#photos">로봇 사진</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
-<main>{weeks_html(d.get("weeks", []), items)}{book16_html(d.get("book16"), items)}{feats}
+<nav class="jump topnav" aria-label="페이지 메뉴"><a class="hot" href="#terms">📅 AI 용어 연대기</a><a class="hot2" href="#weekly">🗞️ 이번 주 AI</a>{fj}<a href="#news">소식 모아 보기</a><a href="#photos">로봇 사진</a><a href="#upcoming">다가오는 일</a><a href="#videos">영상 채널</a></nav>
+<main>{book16_html(d.get("book16"), items)}{weeks_html(d.get("weeks", []), items)}{feats}
 <section id="news"><h2 class="part">소식 모아 보기</h2>
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
 <p class="hint">카드의 「한글로 자세히 보기」를 누르면 소식마다 자세한 한글 요약이 열립니다.</p>
@@ -223,6 +220,7 @@ document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click'
   document.querySelectorAll('#news .item').forEach(a=>{{a.hidden=!(f==='all'||a.dataset.cat.split(' ').includes(f));}});
 }}));
 document.querySelectorAll('.rel a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{{const t=document.querySelector(a.getAttribute('href'));if(t){{document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));document.querySelectorAll('#news .item').forEach(x=>x.hidden=false);const dd=t.querySelector('details.more');if(dd)dd.open=true;}}}}));
+document.querySelectorAll('a.bk[href^="#s16"]').forEach(a=>a.addEventListener('click',()=>{{const t=document.querySelector(a.getAttribute('href'));if(t)t.open=true;}}));
 const ao=document.querySelector('.all-open');ao.addEventListener('click',()=>{{const open=ao.textContent==='모두 펼치기';document.querySelectorAll('details.more').forEach(d=>d.open=open);ao.textContent=open?'모두 접기':'모두 펼치기';}});
 </script></body></html>'''
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
