@@ -110,3 +110,7 @@ details.week{background:#fff;border-radius:12px;padding:.8em 1em;margin:.7em 0;b
 details.week .range{color:#666;font-size:.9em}
 ol.pts li{margin:.35em 0}
 .topnav a.hot2{background:#f0b429;color:#222}
+.era.pre .tc{background:#f7f4ee}.era.pre .era-h{color:#8a6a3a}
+.pre-note{font-size:14px;color:var(--ink-soft);margin:0 0 8px}
+.era-split{margin:22px 0 6px;padding:8px 12px;border-radius:8px;background:#e8ecff;color:#2b3a8c;font-weight:700}
+.rel li.bookref{list-style:none;font-size:14px;margin:3px 0;color:#2b3a8c}

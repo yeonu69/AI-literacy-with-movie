@@ -109,7 +109,8 @@ def feature(f):
 
 
 def rel(t, byt, fby):
-    out = [f'<li><a href="#{E(f)}">★ 이 페이지 특집: {E(fby[f]["title"])}</a></li>' for f in t.get("feat", []) if f in fby]
+    out = [f'<li class="bookref">📘 책 {E(b["sec"])} 「{E(b["title"])}」: {E(b["note"])}</li>' for b in t.get("book", [])]
+    out += [f'<li><a href="#{E(f)}">★ 이 페이지 특집: {E(fby[f]["title"])}</a></li>' for f in t.get("feat", []) if f in fby]
     out += [f'<li><a href="#{item_id(byt[r])}">📌 이 페이지 소식: {E(r)}</a></li>' for r in t.get("rel", []) if r in byt]
     out += [f'<li><a href="{E(l["url"])}" target="_blank" rel="noopener">📰 {E(l["label"])}</a></li>' for l in t.get("links", [])]
     return "".join(out)
@@ -128,9 +129,13 @@ def terms_html(terms, items, feats):
         rows = "".join(
             f'<li><time>{E(fmt_date(t["when"]) if "-" in t["when"] else t["when"] + "년")}</time>'
             f'<details class="tc"><summary><b>{E(t["term"])}</b> <span class="en">{E(t["en"])}</span>'
-            f'<p>{E(t["def"])}</p><span class="tag ch">책 {E(t["chapter"])}</span><span class="open">관련 기사 보기</span></summary>'
+            f'<p>{E(t["def"])}</p><span class="tag ch">책 {E(t["chapter"])}</span>{"<span class=\"open\">" + ("책과 연결 보기" if t.get("book") else "관련 기사 보기") + "</span>" if rel(t, byt, fby) else ""}</summary>'
             f'<ul class="rel">{rel(t, byt, fby)}</ul></details></li>' for t in ts)
-        out.append(f'<div class="era" id="era-{i}"><h3 class="era-h">{E(e)}</h3><ol class="tl">{rows}</ol></div>')
+        pre = ts[0].get("pre")
+        note = '<p class="pre-note">ChatGPT 이전의 큰 줄기만 골랐습니다. 자세한 이야기는 책의 해당 장에 있습니다.</p>' if pre and (i == 0) else ""
+        out.append(f'<div class="era{" pre" if pre else ""}" id="era-{i}"><h3 class="era-h">{"🕰️ " if pre else ""}{E(e)}</h3>{note}<ol class="tl">{rows}</ol></div>')
+        if pre and (i + 1 < len(eras)) and not eras[i + 1][1][0].get("pre"):
+            out.append('<p class="era-split">▼ 2022년 11월 ChatGPT 이후, 뉴스에 새로 나온 말</p>')
     return f'<nav class="ruler" aria-label="시대 고르기">{ruler}</nav>' + "".join(out)
 
 
@@ -198,8 +203,8 @@ def main():
 <div class="chips" role="group" aria-label="분류 고르기">{chips}<button class="chip all-open" type="button">모두 펼치기</button></div>
 <p class="hint">카드의 「한글로 자세히 보기」를 누르면 소식마다 자세한 한글 요약이 열립니다.</p>
 <div class="list">{"".join(card(i) for i in items)}</div></section>
-<section id="terms"><h2 class="part">새로 나온 AI 용어 연대기</h2>
-<p class="hint">ChatGPT가 나온 2022년 11월부터 뉴스에 새로 나온 말을 나온 때 순서로 모았습니다. 위의 띠에서 시대를 누르면 그 자리로 가고, 용어를 누르면 관련 기사가 열립니다. 기본 용어는 책 부록의 용어 사전을 함께 보세요.</p>
+<section id="terms"><h2 class="part">AI 용어 연대기</h2>
+<p class="hint">앞부분 🕰️ 두 칸은 앨런 튜링(1950)부터 ChatGPT 직전까지의 굵직한 사건과 용어만 골랐습니다. 그 뒤는 ChatGPT가 나온 2022년 11월부터 뉴스에 새로 나온 말을 나온 때 순서로 모았습니다. 위의 띠에서 시대를 누르면 그 자리로 가고, 용어를 누르면 관련 기사가 열립니다. 기본 용어는 책 부록의 용어 사전을 함께 보세요.</p>
 {terms_html(d.get("terms", []), d["items"], d.get("features", []))}</section>
 <section id="photos"><h2 class="part">책 속 로봇, 사진으로 보기</h2>
 <p class="hint">책에는 로봇 사진 대신 이 주소를 실었습니다. 회사 공식 페이지와 뉴스에서 실제 사진과 영상을 보세요.</p>
