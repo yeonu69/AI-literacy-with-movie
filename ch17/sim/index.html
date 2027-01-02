@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT 상식 체험실</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="12장 AI의 두뇌와 몸 · IT 상식 체험실. 코딩 없이 브라우저에서 해 보는 체험 시뮬레이터입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 연구 노트 한 권. 실험 세 개가 위에서 아래로 이어지고, 각 실험은 '조작판 + 펜 그림 + 읽는 법' 세 칸입니다. 종이 한 가지 모습만 씁니다. */
+:root{
+  --paper:#FBFAF6; --paper-2:#F3F1EA; --ink:#23262E; --ink-soft:#5B5F6B; --line:#C9C6BB;
+  --blue:#2F55A4; --violet:#5D6FB3; --lav:#ECEFF9;
+  --teal:#1E6E6E; --teal-bg:#E3F0F0; --amber:#9A5B12; --amber-bg:#FFF3DD;
+  --alarm:#C2412D; --alarm-bg:#FBE6E1; --ok:#2E7D4F;
+  --f-hand:"Gaegu","Nanum Pen Script","Gowun Dodum",cursive;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sketch:255px 12px 225px 14px / 14px 225px 12px 255px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--violet);font-weight:700}
+header.top{display:flex;flex-direction:column;gap:14px}
+header.top h1{font-size:clamp(34px,6vw,50px);color:var(--blue)}
+header.top .lead{max-width:62ch;color:var(--ink-soft)}
+.film{background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:16px 18px;display:flex;gap:16px;align-items:flex-start}
+.film svg{flex:0 0 56px}
+.film div{min-width:0}
+.film b{font-family:var(--f-hand);font-size:22px}
+.film p{font-size:15px;color:var(--ink-soft)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px}
+nav.jump a{font-family:var(--f-hand);font-size:19px;color:var(--ink);text-decoration:none;border:1.5px dashed var(--ink-soft);border-radius:999px;padding:2px 14px;background:var(--paper)}
+nav.jump a:hover,nav.jump a:focus-visible{border-style:solid;background:var(--lav)}
+section.exp{display:flex;flex-direction:column;gap:18px;scroll-margin-top:12px}
+.exp-head{display:flex;gap:14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.exp-head .no{font-family:var(--f-hand);font-size:44px;color:var(--violet);line-height:1}
+.exp-head h2{font-size:clamp(26px,4.4vw,34px)}
+.exp-head small{display:block;font-family:var(--f-body);font-size:13px;color:var(--ink-soft);font-weight:400}
+.q{font-size:17px;max-width:64ch}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:var(--sketch);padding:18px;display:flex;flex-direction:column;gap:16px}
+.controls{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ctl label,.ctl .lbl{font-size:14px;color:var(--ink-soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;cursor:pointer}
+.seg button,.btn{font-family:var(--f-hand);font-size:19px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:2px 14px;border-radius:var(--sketch);line-height:1.4}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn:hover,.seg button:hover{background:var(--lav)}
+.seg button[aria-pressed="true"]:hover{background:var(--ink)}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary:hover{background:#244585}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+input[type=range]{width:min(320px,100%);accent-color:var(--blue)}
+.val{font-family:var(--f-num);font-size:15px;color:var(--ink)}
+.check{display:flex;gap:8px;align-items:center;font-size:15px}
+.check input{width:18px;height:18px;accent-color:var(--blue)}
+.figure{overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:100%}
+.big{font-family:var(--f-hand);font-size:clamp(24px,4vw,30px);line-height:1.3}
+.big em{font-style:normal;color:var(--alarm);background:linear-gradient(transparent 60%,var(--alarm-bg) 60%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border-top:2px solid var(--ink);padding-top:6px}
+.stat span{display:block;font-size:13px;color:var(--ink-soft)}
+.stat b{font-family:var(--f-num);font-size:20px;font-variant-numeric:tabular-nums;font-weight:500}
+.stat.alarm b{color:var(--alarm)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;margin-right:6px;vertical-align:-1px}
+.box{border-radius:var(--sketch);padding:14px 16px;font-size:15px;max-width:none}
+.box b.t{display:block;font-family:var(--f-hand);font-size:20px;margin-bottom:2px}
+.box.teal{background:var(--teal-bg)} .box.teal b.t{color:var(--teal)}
+.box.amber{background:var(--amber-bg)} .box.amber b.t{color:var(--amber)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+table.cm{border-collapse:separate;border-spacing:6px;width:100%;font-size:14px}
+table.cm th{font-weight:400;color:var(--ink-soft);font-size:13px;text-align:center}
+table.cm td{border:2px solid var(--ink);border-radius:var(--sketch);text-align:center;padding:8px 4px;background:var(--paper)}
+table.cm td b{display:block;font-family:var(--f-num);font-size:24px;font-weight:500}
+table.cm td.tp{background:#E4F1E8} table.cm td.fp{background:var(--alarm-bg)} table.cm td.fn{background:var(--amber-bg)}
+.meter{display:flex;flex-direction:column;gap:10px}
+.meter .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.meter .bar{height:14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.meter .num{font-family:var(--f-num);text-align:right;font-variant-numeric:tabular-nums}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mission{border:2px dashed var(--ink-soft);border-radius:var(--sketch);padding:12px 14px;font-size:15px;background:var(--paper)}
+.mission.done{border-style:solid;border-color:var(--ok);background:#EEF6F0}
+.mission b{font-family:var(--f-hand);font-size:20px;display:block}
+.mission .st{font-size:13px;color:var(--ink-soft)}
+.mission.done .st{color:var(--ok);font-weight:700}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.log{font-family:var(--f-num);font-size:13px;line-height:1.6;max-height:180px;overflow:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink-soft)}
+.log div b{color:var(--ink);font-weight:500}
+.reveal{display:flex;flex-direction:column;gap:6px}
+footer{border-top:2px solid var(--ink);padding-top:14px;font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:8px}
+footer a{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+canvas.pix{display:block;image-rendering:pixelated;border:2px solid var(--ink);border-radius:6px;background:#fff;max-width:100%;height:auto;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.row>*{min-width:0}
+.cap{font-size:13px;color:var(--ink-soft)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+textarea,input[type=text]{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink);width:100%}
+select{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:8px;padding:4px 8px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--f-num);font-size:14px;border:1.5px solid var(--ink);border-radius:6px;padding:2px 8px;background:var(--paper)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;border:1.5px solid currentColor}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <symbol id="person" viewBox="0 0 20 30"><circle cx="10" cy="6.5" r="4.6"/><path d="M2.5 29 C2.5 18 5 13.5 10 13.5 S17.5 18 17.5 29 Z"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">영화관으로 간 AI 리터러시 · 12장 AI의 두뇌와 몸 · 체험실</p>
+  <h1>컴퓨터와 인터넷, 숫자로 만져 보기</h1>
+  <p class="lead">코드는 없습니다. 12장의 'IT 상식' 상자 네 개를 직접 해 봅니다. 메모리와 저장장치의 속도 차이, 질문이 몰릴 때 필요한 서버, 와트와 와트시, 지연 시간과 대역폭을 버튼과 막대로 확인합니다.</p>
+  <div class="film">
+    <svg viewBox="0 0 56 56" aria-hidden="true" style="filter:url(#rough)"><rect x="4" y="10" width="48" height="36" rx="3" fill="none" stroke="#23262E" stroke-width="2.4"/><g fill="#23262E"><rect x="8" y="14" width="5" height="4"/><rect x="8" y="24" width="5" height="4"/><rect x="8" y="34" width="5" height="4"/><rect x="43" y="14" width="5" height="4"/><rect x="43" y="24" width="5" height="4"/><rect x="43" y="34" width="5" height="4"/></g><circle cx="28" cy="28" r="7" fill="none" stroke="#C2412D" stroke-width="2.4"/><circle cx="28" cy="28" r="2.2" fill="#C2412D"/></svg>
+    <div>
+      <b>「트랜센던스」(2014)</b>
+      <p>컴퓨터 속으로 옮겨진 윌은 더 많은 계산 능력을 원하며 사막 땅 밑에 거대한 데이터센터를 짓습니다. 그 데이터센터를 이루는 서버와 랙, 전기와 네트워크가 이 체험실의 주인공입니다.</p>
+    </div>
+  </div>
+  <nav class="jump" aria-label="실험 바로 가기"><a href="#parts">실험 1 · 요리사, 냉장고, 지하 창고</a><a href="#rack">실험 2 · 질문이 몰리면 서버는 몇 대?</a><a href="#watt">실험 3 · 물줄기와 양동이: W와 Wh</a><a href="#net">실험 4 · 길의 폭과 길의 길이</a></nav>
+</header>
+<section class="exp" id="parts">
+  <div class="exp-head"><span class="no">1</span><h2>요리사, 냉장고, 지하 창고<small>책 12.3.4절 앞 IT 상식 · CPU, 메모리, 저장장치</small></h2></div>
+  <p class="q">CPU가 재료(데이터)를 꺼내 오는 데 걸리는 시간은 어디에 두었느냐에 따라 크게 다릅니다. 컴퓨터의 1나노초(10억분의 1초)를 사람의 1초로 늘려 보면 그 차이가 실감 납니다. 재료를 둔 곳을 골라 보십시오.</p>
+  <div class="panel">
+    <div class="seg" role="group" aria-label="재료를 둔 곳" id="whereSeg"><button type="button" data-v="0" aria-pressed="true">CPU 안 캐시</button><button type="button" data-v="1">메모리(램)</button><button type="button" data-v="2">SSD</button><button type="button" data-v="3">하드디스크</button></div>
+    <p class="big" id="whereHead"></p>
+    <div class="meter" id="whereMeter"></div>
+    <p class="cap">막대는 한 칸마다 10배씩 늘어나는 눈금입니다. 시간은 대략의 값입니다.</p>
+  </div>
+  <div class="panel">
+    <p class="q" style="margin-top:0">이번에는 휴대폰의 램(메모리)을 정하고 앱을 켜 보십시오. 켠 앱은 모두 램에 올라와 있어야 빨리 돌아갑니다.</p>
+    <div class="ctl"><label for="ram">휴대폰 램 <span class="val" id="ramVal"></span></label><input type="range" id="ram" min="4" max="16" step="4" value="8"></div>
+    <div class="chips" id="apps"></div>
+    <div class="figure" aria-hidden="true"><svg id="ramBar" viewBox="0 0 640 90"></svg></div>
+    <p class="big" id="ramHead"></p>
+  </div>
+  <div class="box teal"><b class="t">읽는 법</b>앱을 켜면 저장장치(지하 창고)에 있던 내용이 메모리(부엌 냉장고)로 올라오고, CPU(요리사)는 메모리에서 꺼내 계산합니다. 램이 모자라면 잘 안 쓰는 앱이 밀려나고, 다시 켤 때 창고에서 꺼내 오느라 느려집니다. AI 칩이 겪는 '메모리 벽'은 요리사와 냉장고 사이의 길이 막히는 이야기입니다. 앱 크기는 설명을 위해 정한 값입니다.</div>
+</section>
+
+<section class="exp" id="rack">
+  <div class="exp-head"><span class="no">2</span><h2>질문이 몰리면 서버는 몇 대?<small>책 12.3.8절 앞 IT 상식 · 서버, 랙, 클라우드</small></h2></div>
+  <p class="q">AI 서비스에 동시에 질문하는 사람이 늘어나면 서버가 몇 대, 랙이 몇 개 필요할까요? 사람 수를 바꿔 보십시오. 서버 한 대는 1초에 질문 20개에 답하고, 랙 하나에는 서버 40대가 들어간다고 정했습니다.</p>
+  <div class="panel">
+    <div class="ctl"><label for="users">1초에 들어오는 질문 <span class="val" id="usersVal"></span></label><input type="range" id="users" min="0" max="6" step="1" value="2" style="width:100%"></div>
+    <div class="figure" aria-hidden="true"><svg id="racks" viewBox="0 0 640 170"></svg></div>
+    <div class="stats" id="rackStats"></div>
+  </div>
+  <div class="panel">
+    <p class="q" style="margin-top:0">서버를 직접 살까, 클라우드로 빌릴까? 하루에 몇 시간 쓰는지에 따라 3년 동안 드는 돈을 비교해 보십시오. 서버 한 대를 사서 3년 동안 쓰는 데 드는 돈(전기·관리 포함)은 3,000만 원, 빌리면 1시간에 2,500원이라고 정했습니다.</p>
+    <div class="ctl"><label for="hours">하루에 쓰는 시간 <span class="val" id="hoursVal"></span></label><input type="range" id="hours" min="1" max="24" value="6" style="width:100%"></div>
+    <div class="meter" id="costMeter"></div>
+    <p class="big" id="costHead"></p>
+  </div>
+  <div class="box amber"><b class="t">생각해 볼 것</b>가끔 쓰면 빌리는 편이, 밤낮없이 쓰면 사는 편이 쌉니다. 그래서 작은 회사나 학교는 클라우드를 빌리고, AI를 하루 종일 돌리는 큰 회사는 직접 데이터센터를 짓기도 합니다. 가격은 원리를 보여 주려고 정한 가상의 값입니다.</div>
+</section>
+
+<section class="exp" id="watt">
+  <div class="exp-head"><span class="no">3</span><h2>물줄기와 양동이: W와 Wh<small>책 12.6.2절 뒤 IT 상식 · 와트, 와트시</small></h2></div>
+  <p class="q">와트(W)는 수도꼭지에서 나오는 물줄기의 세기, 와트시(Wh)는 양동이에 받은 물의 양입니다. 기기와 사용 시간을 골라 양동이를 채워 보십시오.</p>
+  <div class="panel">
+    <div class="seg" role="group" aria-label="기기" id="devSeg"><button type="button" data-v="10" aria-pressed="true">LED 전등</button><button type="button" data-v="20">휴대폰 충전</button><button type="button" data-v="60">노트북</button><button type="button" data-v="1000">전자레인지</button><button type="button" data-v="1500">에어컨</button><button type="button" data-v="10000">AI GPU 서버</button></div>
+    <div class="ctl"><label for="hrs">켜 두는 시간 <span class="val" id="hrsVal"></span></label><input type="range" id="hrs" min="0.5" max="24" step="0.5" value="2" style="width:100%"></div>
+    <div class="figure" aria-hidden="true"><svg id="bucket" viewBox="0 0 640 200"></svg></div>
+    <div class="stats" id="wattStats"></div>
+  </div>
+  <div class="panel">
+    <p class="q" style="margin-top:0">뉴스에 나오는 큰 숫자도 같은 방법으로 읽습니다. 숫자를 골라 보십시오.</p>
+    <div class="seg" role="group" aria-label="뉴스 숫자" id="newsSeg"><button type="button" data-v="gw" aria-pressed="true">1기가와트 데이터센터</button><button type="button" data-v="415">2024년 세계 데이터센터 415TWh</button><button type="button" data-v="945">2030년 전망 945TWh</button></div>
+    <p class="big" id="newsHead"></p>
+    <p class="cap">킬로(k) → 메가(M) → 기가(G) → 테라(T)는 1,000배씩 커집니다. 한 가구는 한 달에 약 300kWh(한 해 약 3,600kWh)를 쓴다고 보고 어림했습니다.</p>
+  </div>
+  <div class="box teal"><b class="t">읽는 법</b>'1기가와트 데이터센터'는 순간의 세기(W)를, '415테라와트시'는 1년 동안 쓴 양(Wh)을 말합니다. 1기가와트로 1년(8,760시간)을 쉬지 않고 돌리면 약 8.8테라와트시가 됩니다. 전기 요금 고지서의 kWh도 쓴 양입니다.</div>
+</section>
+
+<section class="exp" id="net">
+  <div class="exp-head"><span class="no">4</span><h2>길의 폭과 길의 길이<small>책 12.6.3절 뒤 IT 상식 · 지연 시간, 대역폭</small></h2></div>
+  <p class="q">인터넷이 '빠르다'는 말에는 두 가지 뜻이 있습니다. 대역폭은 길의 폭, 지연 시간은 길의 길이입니다. 보낼 것, 데이터센터까지의 거리, 인터넷 속도를 바꿔 보며 무엇이 시간을 잡아먹는지 찾아보십시오.</p>
+  <div class="panel">
+    <div class="seg" role="group" aria-label="보낼 것" id="jobSeg"><button type="button" data-v="0.001" aria-pressed="true">게임 클릭 (1KB)</button><button type="button" data-v="5">사진 (5MB)</button><button type="button" data-v="4000">영화 한 편 (4GB)</button></div>
+    <div class="seg" role="group" aria-label="데이터센터까지 거리" id="distSeg" style="margin-top:10px"><button type="button" data-v="0">내 기기 안 (엣지 AI)</button><button type="button" data-v="50" aria-pressed="true">같은 도시 (50km)</button><button type="button" data-v="400">서울↔부산 (400km)</button><button type="button" data-v="9000">미국 서부 (9,000km)</button></div>
+    <div class="controls">
+      <div class="ctl"><label for="bw">인터넷 속도 (대역폭) <span class="val" id="bwVal"></span></label><input type="range" id="bw" min="0" max="4" step="1" value="2"></div>
+      <div class="ctl"><label for="hops">거쳐 가는 라우터 <span class="val" id="hopsVal"></span></label><input type="range" id="hops" min="0" max="30" value="12"></div>
+    </div>
+    <div class="figure" aria-hidden="true"><svg id="pipe" viewBox="0 0 640 120"></svg></div>
+    <div class="stats" id="netStats"></div>
+    <p class="big" id="netHead"></p>
+  </div>
+  <div class="box amber"><b class="t">생각해 볼 것</b>데이터는 광케이블 속을 1초에 약 20만 킬로미터 달립니다. 그래도 먼 곳을 갔다 오면 수십 밀리초가 걸리고, 라우터를 하나 지날 때마다 조금씩 늦어집니다. 시속 100킬로미터로 달리는 자동차는 0.1초에 약 2.8미터를 갑니다. 그래서 자율주행차는 먼 데이터센터의 답을 기다리지 않고 차 안에서 답을 냅니다. 라우터 하나에 0.5밀리초가 걸린다고 정한 어림값입니다.</div>
+</section>
+
+<footer>
+  <p>이 체험실의 앱 크기, 서버 성능, 가격, 라우터 지연은 원리를 보여 주려고 정한 어림값입니다. 메모리·저장장치 속도와 빛의 속도는 대략의 실제 값입니다.</p>
+  <div class="links"><a href="https://yeonu69.github.io/AI-literacy-with-movie/sim/">다른 장 체험실 보기</a><a href="https://yeonu69.github.io/AI-literacy-with-movie/story/12/">12장 OST와 숨은 이야기</a></div>
+  <p>「영화관으로 간 AI 리터러시」 웹부록 · AInsight@Movie</p>
+</footer>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const INK="#23262E", ALARM="#C2412D", GREY="#E6E3DA", SOFT="#5B5F6B", BLUE="#2F55A4", TEAL="#1E6E6E", AMBER="#9A5B12", OK="#2E7D4F", PAPER="#FBFAF6", VIOLET="#5D6FB3", LINE="#C9C6BB";
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("ko-KR");
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,attrs){const t=el("text",Object.assign({x,y,"font-family":"Gaegu, cursive","font-size":18,fill:INK},attrs||{}),parent);t.textContent=s;return t;}
+function sk(parent){return el("g",{style:"filter:url(#rough)"},parent);}
+function rng(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function seg(id,cb){const g=$(id);g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));cb(b.dataset.v,b);}));}
+function stats(id,items){$(id).innerHTML=items.map(([l,v,c])=>`<div class="stat ${c||""}"><span>${l}</span><b>${v}</b></div>`).join("");}
+
+(function(){
+/* 실험 1: 꺼내 오는 시간 */
+const W=[["CPU 안 캐시",1,"1초","요리사 손 닿는 도마 위"],["메모리(램)",100,"1분 40초","부엌 냉장고"],["SSD",100000,"약 28시간","지하 창고"],["하드디스크",10000000,"약 116일","먼 동네 창고"]];
+function where(v){const k=+v;const [n,ns,h,m]=W[k];
+  $("whereHead").innerHTML=`${n}에서 꺼내기: 실제로는 약 ${ns>=1e6?fmt(ns/1e6)+"밀리초":ns>=1e3?fmt(ns/1e3)+"마이크로초":fmt(ns)+"나노초"}. 1나노초를 1초로 늘리면 <em>${h}</em>입니다. (${m})`;
+  $("whereMeter").innerHTML=W.map(([a,b,c],i)=>`<div class="row"><span>${a}</span><div class="bar"><i style="width:${Math.max(4,(Math.log10(b)+1)/8*100)}%;background:${i===k?"#C2412D":"#2F55A4"}"></i></div><span>${c}</span></div>`).join("");}
+seg("whereSeg",where);where(0);
+
+/* 실험 1: 램 채우기 */
+const APPS=[["시스템",2.5,true],["메신저",0.5],["카메라",1.5],["지도",1],["브라우저",1.5],["게임",3],["AI 비서",3],["영상 편집",2.5]];
+const on=new Set([0,1,2]);
+$("apps").innerHTML=APPS.map(([n,g,f],i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${on.has(i)}" ${f?"disabled":""}>${n} ${g}GB</button>`).join("");
+$("apps").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute("aria-pressed",on.has(i));ram();}));
+function ram(){$("apps").querySelectorAll("button").forEach(b=>{const p=b.getAttribute("aria-pressed")==="true";b.style.background=p?"#2F55A4":"";b.style.color=p?"#fff":"";});const R=+$("ram").value;$("ramVal").textContent=R+"GB";const s=$("ramBar");s.innerHTML="";const g=sk(s);
+  const used=[...on].reduce((a,i)=>a+APPS[i][1],0);const sc=600/Math.max(R,used);
+  el("rect",{x:20,y:20,width:R*sc,height:40,fill:"#fff",stroke:INK,"stroke-width":2.4},g);
+  let x=20;const cols=["#9DB5E0","#F2B233","#2E7D4F","#5D6FB3","#1E6E6E","#C2412D","#9A5B12","#5B5F6B"];
+  [...on].sort((a,b)=>a-b).forEach(i=>{const w=APPS[i][1]*sc;el("rect",{x,y:24,width:w-2,height:32,fill:cols[i],opacity:x+w>20+R*sc+1?0.35:0.9},s);if(w>40)txt(s,x+4,46,APPS[i][0],{"font-size":15,fill:"#fff"});x+=w;});
+  txt(s,20+R*sc-4,80,`램 ${R}GB`,{"text-anchor":"end","font-size":16});
+  $("ramHead").innerHTML=used<=R?`켠 앱 ${used}GB, 램 ${R}GB 안에 <em>모두 들어갑니다</em>. 앱을 오가도 빠릅니다.`:`켠 앱이 ${used}GB라 램이 <em>${(used-R).toFixed(1)}GB 모자랍니다</em>. 흐린 부분의 앱은 밀려나고, 다시 켤 때 저장장치에서 꺼내 오느라 느려집니다.`;}
+$("ram").addEventListener("input",ram);ram();
+
+/* 실험 2: 서버와 랙 */
+const U=[100,1000,10000,100000,1000000,10000000,100000000];
+function racks(){const q=U[+$("users").value];$("usersVal").textContent=fmt(q)+"개";
+  const sv=Math.ceil(q/20),rk=Math.ceil(sv/40);const s=$("racks");s.innerHTML="";
+  const per=rk<=60?1:Math.ceil(rk/60);const n=Math.ceil(rk/per);
+  for(let i=0;i<n;i++){const x=20+(i%20)*30,y=10+Math.floor(i/20)*52;const g=sk(s);el("rect",{x,y,width:22,height:44,fill:"#23262E",rx:2},g);for(let j=0;j<5;j++)el("rect",{x:x+3,y:y+4+j*8,width:16,height:5,fill:"#5D8BE0"},s);}
+  txt(s,620,165,per>1?`네모 하나 = 랙 ${fmt(per)}개`:"네모 하나 = 랙 1개",{"text-anchor":"end","font-size":16,fill:SOFT});
+  stats("rackStats",[["필요한 서버",fmt(sv)+"대"],["필요한 랙",fmt(rk)+"개"],["건물",rk>=1000?"대형 데이터센터":rk>=50?"데이터센터 한 층":"서버실 한 칸",rk>=1000?"alarm":""]]);}
+$("users").addEventListener("input",racks);racks();
+
+function cost(){const h=+$("hours").value;$("hoursVal").textContent=h+"시간";const buy=3000,rent=h*365*3*2500/10000;const mx=Math.max(buy,rent);
+  $("costMeter").innerHTML=`<div class="row"><span>직접 사기</span><div class="bar"><i style="width:${buy/mx*100}%;background:#5D6FB3"></i></div><span>${fmt(buy)}만</span></div><div class="row"><span>빌려 쓰기</span><div class="bar"><i style="width:${rent/mx*100}%;background:#F2B233"></i></div><span>${fmt(rent)}만</span></div>`;
+  $("costHead").innerHTML=rent<buy?`하루 ${h}시간이면 <em>빌리는 편이 ${fmt(buy-rent)}만 원</em> 쌉니다.`:`하루 ${h}시간이면 <em>사는 편이 ${fmt(rent-buy)}만 원</em> 쌉니다.`;}
+$("hours").addEventListener("input",cost);cost();
+
+/* 실험 3: W와 Wh */
+let dev=10;const DN={10:"LED 전등",20:"휴대폰 충전",60:"노트북",1000:"전자레인지",1500:"에어컨",10000:"AI GPU 서버"};
+function wh(){const h=+$("hrs").value;$("hrsVal").textContent=h+"시간";const e=dev*h;const s=$("bucket");s.innerHTML="";const g=sk(s);
+  const sw=4+Math.log10(dev)*7;
+  el("rect",{x:40,y:20,width:120,height:22,fill:"#C9C6BB",stroke:INK,"stroke-width":2},g);el("rect",{x:140,y:42,width:20,height:16,fill:"#C9C6BB",stroke:INK,"stroke-width":2},g);
+  el("rect",{x:150-sw/2,y:58,width:sw,height:70,fill:"#5D8BE0",opacity:0.8},s);
+  txt(s,20,80,`${fmt(dev)}W`,{"font-size":22,fill:BLUE});txt(s,20,102,"물줄기 세기",{"font-size":15,fill:SOFT});
+  const fr=Math.min(1,Math.log10(e+1)/Math.log10(240001));
+  el("path",{d:"M100 128 L110 190 L190 190 L200 128 Z",fill:"#fff",stroke:INK,"stroke-width":2.4},g);
+  const top=190-62*fr;el("path",{d:`M${110-10*(1-(top-128)/62)} ${top} L110 190 L190 190 L${190+10*(1-(top-128)/62)} ${top} Z`,fill:"#5D8BE0"},s);
+  txt(s,230,165,`${fmt(e)}Wh`,{"font-size":28,fill:BLUE});txt(s,230,188,`양동이에 받은 양 = ${fmt(dev)}W × ${h}시간`,{"font-size":16,fill:SOFT});
+  stats("wattStats",[["쓴 양",fmt(e)+"Wh"],["킬로와트시로",(e/1000).toFixed(e<100?3:1)+"kWh"],["한 달 매일 쓰면",fmt(e*30/1000)+"kWh",e*30/1000>300?"alarm":""]]);}
+seg("devSeg",v=>{dev=+v;wh();});$("hrs").addEventListener("input",wh);wh();
+function news(v){const H=3600;if(v==="gw")$("newsHead").innerHTML=`1기가와트 = 100만 킬로와트. 1년 내내 돌리면 <em>약 8.8테라와트시</em>, 한 가구 한 해 전기로 치면 약 ${fmt(8.76e9/H/1e4)}만 가구분입니다.`;
+  else{const t=+v,hh=t*1e9/H,ek=Math.floor(hh/1e8),man=Math.round((hh-ek*1e8)/1e4);$("newsHead").innerHTML=`${t}테라와트시 = ${t} × 10억 킬로와트시입니다. 한 가구 한 해 전기로 치면 <em>약 ${ek}억 ${fmt(man)}만 가구분</em>입니다.`;}}
+seg("newsSeg",news);news("gw");
+
+/* 실험 4: 지연 시간과 대역폭 */
+let job=0.001,dist=50;const BW=[10,50,100,500,1000];
+function net(){const bw=BW[+$("bw").value],hops=dist===0?0:+$("hops").value;$("bwVal").textContent=bw>=1000?"1Gbps":bw+"Mbps";$("hopsVal").textContent=dist===0?"없음":hops+"개";
+  const rtt=dist===0?0.5:(2*dist/200000*1000+hops*0.5*2);const send=job*8/bw*1000;const tot=rtt+send;const car=27.8*tot/1000;
+  const s=$("pipe");s.innerHTML="";const g=sk(s);const L=Math.max(60,dist===0?60:100+Math.log10(dist)*110),Hh=8+(+$("bw").value)*8;
+  el("rect",{x:40,y:60-Hh/2,width:L,height:Hh,fill:"#9DB5E0",stroke:INK,"stroke-width":2},g);
+  txt(s,40,30,"내 기기",{"font-size":16});txt(s,40+L,30,dist===0?"기기 안에서 바로":"데이터센터",{"font-size":16,"text-anchor":"end"});
+  txt(s,40+L/2,100,`길의 길이 ${dist===0?"0":fmt(dist)}km · 폭 ${bw>=1000?"1Gbps":bw+"Mbps"}`,{"font-size":15,"text-anchor":"middle",fill:SOFT});
+  const f=x=>x>=1000?(x/1000).toFixed(1)+"초":x.toFixed(x<10?1:0)+"밀리초";
+  stats("netStats",[["지연 시간 (왕복)",f(rtt)],["보내는 시간 (크기 ÷ 폭)",f(send)],["모두",f(tot),"alarm"],["그동안 시속 100km 자동차",car>=1000?(car/1000).toFixed(1)+"km":car.toFixed(1)+"m"]]);
+  $("netHead").innerHTML=rtt>send?`지금은 <em>길의 길이(지연 시간)</em>가 시간을 더 잡아먹습니다. 속도를 올려도 별로 빨라지지 않습니다.`:`지금은 <em>길의 폭(대역폭)</em>이 시간을 더 잡아먹습니다. 인터넷 속도를 올리면 빨라집니다.`;}
+seg("jobSeg",v=>{job=+v;net();});seg("distSeg",v=>{dist=+v;net();});$("bw").addEventListener("input",net);$("hops").addEventListener("input",net);net();
+})();
+
+</script>
+</body>
+</html>
